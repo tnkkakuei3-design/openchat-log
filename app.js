@@ -49,7 +49,7 @@
         divider.append(el('span', '', shortDate(m.date))); fragment.append(divider);
       }
       const row = el('div', m.kind === 'system' ? 'system-message' : 'message');
-      row.id = m.id; row.dataset.index = index;
+      row.id = m.id; row.dataset.index = index; row.dataset.author = m.author;
       if (m.kind === 'system') {
         const body = el('span'); const time = el('time', '', m.time); time.dateTime = m.date + 'T' + m.time;
         body.append(time, el('span', 'system-body', m.text)); row.append(body);
@@ -58,7 +58,9 @@
         row.classList.toggle('grouped', !!grouped); row.classList.toggle('self', m.author === self);
         row.append(grouped ? el('span', 'avatar-spacer') : avatar(m.author));
         const content = el('div', 'message-content');
-        if (!grouped) content.append(el('div', 'speaker', m.author));
+        const speaker = el('button', 'speaker' + (grouped ? ' grouped-speaker' : ''), m.author);
+        speaker.type = 'button'; speaker.dataset.author = m.author; speaker.tabIndex = -1;
+        content.append(speaker);
         const line = el('div', 'bubble-line'), bubble = el('div', 'bubble');
         if (m.kind === 'photo' || m.kind === 'sticker') {
           bubble.classList.add('media-bubble'); bubble.append(icon(m.kind === 'photo' ? 'image' : 'sticker'));
@@ -89,7 +91,7 @@
     const sortedAuthors = [...authors].sort((a,b) => a.localeCompare(b,'ja'));
     sortedAuthors.forEach(name => {
       for (const id of ['selfSelect', 'authorFilter']) { const option = el('option', '', name); option.value = name; $(id).append(option); }
-      const button = el('button','member-button');
+      const button = el('button','member-button'); button.dataset.author = name;
       const count = messages.filter(m => m.author === name).length;
       button.append(avatar(name), el('span','member-name',name), el('span','member-count',String(count)));
       button.addEventListener('click', () => { closeNavigation(); openSearch(); $('authorFilter').value = name; renderSearch(); });
@@ -197,6 +199,7 @@
   });
   let ticking=false;thread.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{updateReading();ticking=false;});}},{passive:true});
   window.addEventListener('resize',()=>{if(!matchMedia('(max-width:650px)').matches)closeNavigation();updateReading();});
+  document.addEventListener('openchat:jump', event => { if (byId.has(event.detail)) { closeNavigation(); if (!$('searchPanel').hidden) closeSearch(); goToMessage(event.detail); } });
   renderNavigation();renderMessages();
   document.documentElement.style.setProperty('--message-size',font+'px');$('selfSelect').value=self;$('fontSize').value=font;$('fontValue').textContent=font+'px';
   requestAnimationFrame(()=>{const requested=location.hash.replace('#','');if(byId.has(requested))goToMessage(requested);else if(byId.has(initialPosition)&&initialPosition!=='m0001'){goToMessage(initialPosition,false);showToast('前回の続きから表示しています');}updateReading();});

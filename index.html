@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="style.css">
   <script src="data.js" defer></script>
   <script src="app.js" defer></script>
+  <link rel="stylesheet" href="review.css">
+  <script src="review.js" defer></script>
 </head>
 <body>
   <svg class="icon-definitions" aria-hidden="true"><defs>
@@ -46,10 +48,11 @@
         <div class="header-actions"><button class="icon-button" id="openSearch" aria-label="トークを検索" title="トークを検索"><svg><use href="#i-search"/></svg></button><button class="icon-button" id="openSettings" aria-label="表示設定" title="表示設定"><svg><use href="#i-settings"/></svg></button></div>
       </header>
       <div class="reading-strip"><span id="currentDate">2026年9月16日（水）</span><span id="readingCount">1 / 834</span></div>
+      <div id="reviewNotice" class="review-notice" hidden>個人用の確認ラベル · 名前を押して記録できます</div>
       <div class="thread" id="thread" tabindex="0" aria-label="トーク履歴。上下にスクロールして閲覧できます。">
         <div class="thread-content" id="threadContent"><div class="archive-intro"><svg><use href="#i-chat"/></svg><strong>トークのはじまり</strong><span>2026年9月16日からの記録</span></div><div id="messages"></div><div class="archive-end"><span>ここまでが保存されているトークです</span><small>2026年10月7日 · 全834件</small></div></div>
       </div>
-      <footer class="chat-footer"><span class="read-only"><svg><use href="#i-lock"/></svg>閲覧専用</span><div><button id="goStart">最初へ</button><button id="goEnd">最後へ</button></div></footer>
+      <footer class="chat-footer"><button id="reviewToggle" class="review-toggle" role="switch" aria-checked="false"><span class="switch-track" aria-hidden="true"></span>確認モード</button><div><button id="goStart">最初へ</button><button id="goEnd">最後へ</button></div></footer>
     </main>
 
     <aside class="search-panel" id="searchPanel" aria-label="トーク検索" hidden>
@@ -62,6 +65,19 @@
   <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsTitle">
     <div class="panel-heading"><h2 id="settingsTitle">表示設定</h2><button class="icon-button" id="closeSettings" aria-label="設定を閉じる"><svg><use href="#i-close"/></svg></button></div>
     <div class="settings-body"><label class="field-label" for="selfSelect">右側に表示する発言者</label><p class="field-help">選んだ人の発言が緑の吹き出しになります。</p><select id="selfSelect"><option value="">全員を左側に表示</option></select><div class="font-label"><label class="field-label" for="fontSize">文字の大きさ</label><output id="fontValue" for="fontSize">16px</output></div><input type="range" id="fontSize" min="16" max="22" value="16" step="1"><div class="text-preview" id="textPreview">会話を、そのまま読み返す。</div><div class="source-note"><svg><use href="#i-info"/></svg><div><strong>このトークについて</strong><p>表示名・時刻・本文・投稿順は元のログに基づきます。38種類は発言した表示名の数で、部屋の参加者数ではありません。</p><p>プロフィール画像は記録にないため文字アイコンで代用しています。写真3件・スタンプ2件は記録名のみ表示します。</p></div></div></div>
+  </dialog>
+  <dialog id="reviewDialog" class="review-dialog" aria-labelledby="reviewTitle">
+    <div class="panel-heading"><div><p class="review-eyebrow">個人用の確認記録</p><h2 id="reviewTitle"></h2></div><button id="closeReview" class="icon-button" aria-label="確認記録を閉じる"><svg><use href="#i-close"/></svg></button></div>
+    <div class="review-content">
+      <p class="review-explanation">ラベルは確認の優先度です。サクラの認定・確率を表しません。「未判定」も一般参加者と確認済みの意味ではありません。</p>
+      <label class="field-label" for="reviewStatus">確認ラベル</label><select id="reviewStatus"><option value="unreviewed">未判定</option><option value="check">要確認</option><option value="related">関連確認</option></select>
+      <label class="field-label" for="reviewReason">確認理由</label><textarea id="reviewReason" rows="3" maxlength="10000" placeholder="気になった発言や、会話の流れを記録"></textarea>
+      <label class="field-label" for="reviewCaveat">反証・留保</label><textarea id="reviewCaveat" rows="3" maxlength="10000" placeholder="疑問を呈した発言、別の解釈、未確認の点など"></textarea>
+      <label class="field-label" for="reviewMemo">あなたのメモ</label><textarea id="reviewMemo" rows="3" maxlength="10000" placeholder="次に確認したいことなど"></textarea>
+      <section aria-labelledby="evidenceTitle"><h3 id="evidenceTitle">根拠の発言 <span id="evidenceCount"></span></h3><p class="field-help">追加した原文は「会話へ」で前後の文脈を確認できます。</p><div id="reviewEvidence"></div></section>
+      <section aria-labelledby="findEvidenceTitle"><h3 id="findEvidenceTitle">発言を探して根拠に追加</h3><label class="field-label" for="evidenceScope">検索範囲</label><select id="evidenceScope"><option value="author">この発言者</option><option value="all">すべての発言者（反応・前後の会話も含む）</option></select><input type="search" id="evidenceQuery" placeholder="本文・表示名・原文IDで絞り込み" aria-label="根拠にする発言を検索"><p id="evidenceMatches" class="field-help" aria-live="polite"></p><div id="evidenceCandidates"></div><button id="moreEvidence" class="review-secondary" hidden>さらに表示</button></section>
+    </div>
+    <footer class="review-footer"><span id="reviewSaveStatus" tabindex="-1" role="status" aria-live="polite"></span><small>このブラウザ内だけに保存します。公開・他端末への同期はされません。ブラウザのデータ削除で消えます。</small></footer>
   </dialog>
   <div class="toast" id="toast" role="status" hidden></div>
   <noscript>トークの表示にはJavaScriptを有効にしてください。</noscript>
