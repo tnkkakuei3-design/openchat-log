@@ -9,10 +9,11 @@
   <title>オープンチャット｜トークログ</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="rooms.css?v=2">
   <script src="data.js" defer></script>
-  <script src="app.js?v=review-1" defer></script>
+  <script src="app.js?v=rooms-2" defer></script>
   <link rel="stylesheet" href="review.css?v=review-1">
-  <script src="review.js?v=review-1" defer></script>
+  <script src="review.js?v=rooms-2" defer></script>
 </head>
 <body>
   <svg class="icon-definitions" aria-hidden="true"><defs>
@@ -31,6 +32,7 @@
     <button class="scrim" id="navScrim" aria-label="日付一覧を閉じる" hidden></button>
     <aside class="sidebar" id="sidebar" aria-label="ログのナビゲーション">
       <div class="brand"><span class="brand-icon"><svg><use href="#i-chat"/></svg></span><div><h1>トークログ</h1><p>会話を、そのまま読み返す。</p></div><button class="icon-button mobile-only close-nav" id="closeNav" aria-label="一覧を閉じる"><svg><use href="#i-close"/></svg></button></div>
+      <nav class="room-switch" aria-label="OCを切り替える"><a href="index.html" aria-current="page">OC① · 大田CEO</a><a href="oc2.html">OC② · 中林代表</a></nav>
       <div class="room-card"><span class="room-avatar">OC</span><div><strong>オープンチャット</strong><span>保存されたトーク</span></div></div>
       <div class="archive-range">2026.09.16 <span>–</span> 10.07</div>
       <div class="archive-stats"><div><strong>834</strong><span>件の記録</span></div><div><strong>38</strong><span>種類の表示名</span></div></div>
@@ -44,8 +46,8 @@
       <header class="chat-header">
         <button class="icon-button mobile-only" id="openNav" aria-label="日付・発言者を選ぶ" aria-controls="sidebar" aria-expanded="false"><svg><use href="#i-calendar"/></svg></button>
         <span class="header-room-icon"><svg><use href="#i-chat"/></svg></span>
-        <div class="chat-title"><h2>オープンチャット</h2><p>834件の記録 <span>·</span> 閲覧専用</p></div>
-        <div class="header-actions"><button class="icon-button" id="openSearch" aria-label="トークを検索" title="トークを検索"><svg><use href="#i-search"/></svg></button><button class="icon-button" id="openSettings" aria-label="表示設定" title="表示設定"><svg><use href="#i-settings"/></svg></button></div>
+        <div class="chat-title"><h2>OC① · 大田CEO</h2><p>834件の記録 <span>·</span> 閲覧専用</p></div>
+        <div class="header-actions"><a class="quick-room" href="oc2.html" aria-label="OC②へ切り替える">OC②へ</a><button class="icon-button" id="openSearch" aria-label="トークを検索" title="トークを検索"><svg><use href="#i-search"/></svg></button><button class="icon-button" id="openSettings" aria-label="表示設定" title="表示設定"><svg><use href="#i-settings"/></svg></button></div>
       </header>
       <div class="reading-strip"><span id="currentDate">2026年9月16日（水）</span><span id="readingCount">1 / 834</span></div>
       <div id="reviewNotice" class="review-notice" hidden>個人用の確認ラベル · 名前を押して記録できます</div>

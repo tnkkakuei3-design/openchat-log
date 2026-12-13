@@ -7,7 +7,7 @@
   const authors = [...new Set(messages.filter(m => m.kind !== 'system').map(m => m.author))];
   const dates = [...new Set(messages.map(m => m.date))];
   const thread = $('thread');
-  const storageKey = 'openchat-20260916-v1';
+  const storageKey = data.storageKey || 'openchat-20260916-v1';
   const readStored = key => { try { return JSON.parse(localStorage.getItem(storageKey + key)); } catch { return null; } };
   const writeStored = (key, value) => { try { localStorage.setItem(storageKey + key, JSON.stringify(value)); } catch {} };
   let settings = readStored('-settings') || {};
@@ -17,7 +17,7 @@
   let messageElements = [], focusId = '', lastDate = '', saveTimer, searchTimer, toastTimer;
   const initialPosition = readStored('-position');
   const weekdays = ['日', '月', '火', '水', '木', '金', '土'];
-  const shortDate = date => { const [y,m,d] = date.split('-').map(Number); return `${m}月${d}日（${weekdays[new Date(y,m-1,d).getDay()]}）`; };
+  const shortDate = date => { if(data.dateLabels?.[date])return data.dateLabels[date]; const [y,m,d] = date.split('-').map(Number); return `${m}月${d}日（${weekdays[new Date(y,m-1,d).getDay()]}）`; };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const icon = name => { const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); const use = document.createElementNS(svg.namespaceURI, 'use'); use.setAttribute('href', '#i-' + name); svg.append(use); svg.setAttribute('aria-hidden', 'true'); return svg; };
   const colors = ['#9a777a','#658c92','#929262','#887aa7','#ab866c','#6788aa','#718e72','#ac7e94','#a0986c','#7682ad'];
@@ -50,7 +50,15 @@
       }
       const row = el('div', m.kind === 'system' ? 'system-message' : 'message');
       row.id = m.id; row.dataset.index = index; row.dataset.author = m.author;
-      if (m.kind === 'system') {
+      if(m.capture) {
+        row.classList.add('capture-message');
+        const speaker=el('button','speaker',m.author);speaker.type='button';speaker.dataset.author=m.author;speaker.tabIndex=-1;row.append(speaker);
+        row.append(window.renderCapture(m.capture, `${m.author} ${m.time}の原画面。検索用文字は下の詳細で確認できます。`));
+        const tools=el('div','capture-tools');
+        const source=el('a','','原画面を見る');source.href='oc2-source.html#f'+m.frame;tools.append(source);
+        const details=el('details','capture-text');const summary=el('summary','','検索用の文字（自動抽出）');
+        const text=el('p','bubble-text');highlighted(text,m.text);details.append(summary,text);tools.append(details);row.append(tools);
+      } else if (m.kind === 'system') {
         const body = el('span'); const time = el('time', '', m.time); time.dateTime = m.date + 'T' + m.time;
         body.append(time, el('span', 'system-body', m.text)); row.append(body);
       } else {
@@ -79,11 +87,11 @@
   function renderNavigation() {
     let month = '';
     dates.forEach(date => {
-      if (month !== date.slice(0,7)) { month = date.slice(0,7); $('dateList').append(el('h3', 'month-heading', `${month.slice(0,4)}年 ${Number(month.slice(5))}月`)); }
+      if (month !== date.slice(0,7)) { month = date.slice(0,7); if(!data.dateLabels)$('dateList').append(el('h3', 'month-heading', `${month.slice(0,4)}年 ${Number(month.slice(5))}月`)); }
       const button = el('button', 'date-button'); button.dataset.date = date;
       const [y,m,d] = date.split('-').map(Number);
       const count = messages.filter(message => message.date === date).length;
-      button.append(el('span', 'date-day', `${m}月${d}日`), el('span','date-weekday',weekdays[new Date(y,m-1,d).getDay()]), el('span','date-count',String(count)));
+      button.append(el('span', 'date-day', data.dateLabels ? shortDate(date) : `${m}月${d}日`), el('span','date-weekday',data.dateLabels ? '' : weekdays[new Date(y,m-1,d).getDay()]), el('span','date-count',String(count)));
       button.setAttribute('aria-label', shortDate(date) + '、' + count + '件');
       button.addEventListener('click', () => { closeNavigation(); $('date-' + date).scrollIntoView({block:'start',behavior:'instant'}); updateReading(); });
       $('dateList').append(button);
@@ -107,7 +115,7 @@
   function updateReading() {
     const current = currentMessage();
     if (!current) return;
-    $('currentDate').textContent = current.date.slice(0,4) + '年' + shortDate(current.date);
+    $('currentDate').textContent = (data.dateLabels ? '' : current.date.slice(0,4) + '年') + shortDate(current.date);
     $('readingCount').textContent = (byId.get(current.id).index+1) + ' / ' + messages.length;
     if(lastDate !== current.date){
       lastDate = current.date;
@@ -146,7 +154,7 @@
     if(!resultIds.length){const empty=el('div','search-empty');empty.append(icon('search'),el('strong','','該当するトークがありません'),el('p','','キーワードや発言者を変えてみてください。'));container.append(empty);return;}
     resultIds.slice(0,shownResults).forEach(id=>{
       const m=byId.get(id),button=el('button','search-result');button.dataset.message=id;
-      const meta=el('div','result-meta');meta.append(el('span','result-author',m.author),el('time','result-date',`${Number(m.date.slice(5,7))}/${Number(m.date.slice(8))} ${m.time}`));
+      const meta=el('div','result-meta');meta.append(el('span','result-author',m.author),el('time','result-date',`${shortDate(m.date)} ${m.time}`));
       let snippet=m.text; const at=query ? m.text.toLocaleLowerCase('ja').indexOf(query.toLocaleLowerCase('ja')) : -1;
       if(at>38)snippet='…'+snippet.slice(at-28);
       if(snippet.length>210)snippet=snippet.slice(0,210)+'…';
@@ -195,7 +203,7 @@
   document.addEventListener('keydown',event=>{
     if(event.key==='Escape'){if(!$('searchPanel').hidden)closeSearch();closeNavigation();}
     if((event.metaKey||event.ctrlKey)&&event.key==='k'){event.preventDefault();openSearch();}
-    if(event.key==='Tab'&&document.body.classList.contains('nav-open')){const controls=[...$('sidebar').querySelectorAll('button,[tabindex="0"]')].filter(e=>e.getClientRects().length);const first=controls[0],last=controls.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}
+    if(event.key==='Tab'&&document.body.classList.contains('nav-open')){const controls=[...$('sidebar').querySelectorAll('button,a[href],[tabindex="0"]')].filter(e=>e.getClientRects().length);const first=controls[0],last=controls.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}
   });
   let ticking=false;thread.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{updateReading();ticking=false;});}},{passive:true});
   window.addEventListener('resize',()=>{if(!matchMedia('(max-width:650px)').matches)closeNavigation();updateReading();});

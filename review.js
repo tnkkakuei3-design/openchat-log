@@ -4,7 +4,7 @@
   const messages = window.OPENCHAT_ARCHIVE.messages;
   const byId = new Map(messages.map(m => [m.id, m]));
   const authors = new Set(messages.filter(m => m.kind !== 'system').map(m => m.author));
-  const key = 'openchat-20260916-private-reviews-v1';
+  const key = window.OPENCHAT_ARCHIVE.reviewStorageKey || 'openchat-20260916-private-reviews-v1';
   const labels = { unreviewed: '未判定', check: '要確認', related: '関連確認' };
   const fresh = () => ({status:'unreviewed',reason:'',caveat:'',memo:'',evidence:[]});
   let records = Object.create(null), mode = false, current = '', limit = 20, loadError = false;
@@ -50,7 +50,8 @@
   }
   function card(m, saved) {
     const box=element('article','evidence-card');
-    box.append(element('div','evidence-meta',`${m.date} ${m.time} · ${m.author} · ${m.id}`),element('p','evidence-text',m.text));
+    box.append(element('div','evidence-meta',`${window.OPENCHAT_ARCHIVE.dateLabels?.[m.date] || m.date} ${m.time} · ${m.author} · ${m.id}`),element('p','evidence-text',m.text));
+    if(m.capture){box.append(window.renderCapture(m.capture, m.author+'の原画面'));box.append(element('small','','上の文字は自動抽出です。原画面を確認してください。'));}
     const actions=element('div','evidence-actions');
     const context=element('button','review-secondary','会話へ');context.type='button';context.addEventListener('click',()=>jump(m.id));actions.append(context);
     const already=recordFor(current).evidence.includes(m.id);

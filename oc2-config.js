@@ -1,0 +1,20 @@
+(() => {
+ const d=window.OPENCHAT_ARCHIVE;
+ const set=(q,t)=>document.querySelector(q).textContent=t;
+ set('.room-card strong','OC② · 中林代表');set('.room-card div>span','識別用の仮称 · 正式名不明');
+ set('.archive-range','8/28・8/31ほか（年は未確認）');
+ const stats=document.querySelectorAll('.archive-stats>div');
+ stats[0].querySelector('strong').textContent=d.messages.length;stats[0].querySelector('span').textContent='発言ブロック';
+ stats[1].querySelector('strong').textContent=new Set(d.messages.map(m=>m.author)).size;stats[1].querySelector('span').textContent='表示名';
+ set('.chat-title p',`${d.messages.length}ブロック · 画像ログ`);
+ set('.archive-intro strong','動画から読み返すトーク');
+ set('.archive-intro span','吹き出しは元画面の画像。検索用文字は自動抽出です。');
+ const note=document.createElement('p');note.className='capture-intro-note';
+ note.textContent='発言者ごとに切り出した画像です。同じ人の連続発言は1ブロックにまとめています。画面外の発言は復元していません。抽出漏れ・重複や途中で切れた箇所は原画面で確認できます。';
+ document.querySelector('.archive-intro').append(note);
+ const a=document.createElement('a');a.href='oc2-source.html';a.textContent='元動画の画面記録を開く';a.className='source-link';document.querySelector('.archive-intro').append(a);
+ set('.archive-end small',`動画で確認できた範囲 · ${d.messages.length}発言ブロック`);
+ set('#currentDate',d.dateLabels[d.messages[0].date]);set('#readingCount',`1 / ${d.messages.length}`);
+ set('#settingsDialog .source-note div','このOCは約6分14秒の画面録画から作成しました。本文・アイコン・返信・絵文字を画像で保持しています。検索用文字は自動抽出のため、誤字・脱字・絵文字の欠落を含みます。判断の根拠には原画面を使ってください。年と正式な部屋名は未確認です。OC①とは別の記録として管理します。');
+ document.querySelector('#settingsDialog .field-help').textContent='元画面の配置を保って表示します。文字サイズは検索用テキストに反映します。';
+})();

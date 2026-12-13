@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#25364f">
+  <meta name="description" content="保存したオープンチャットを、日付や発言者から読み返すトークビューア。">
+  <meta name="robots" content="noindex,nofollow">
+  <title>OC② · 中林代表｜画像トークログ</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="rooms.css?v=2">
+  <script src="oc2-data.js" defer></script>
+  <script src="capture.js?v=2" defer></script>
+  <script src="oc2-config.js?v=2" defer></script>
+  <script src="app.js?v=rooms-2" defer></script>
+  <link rel="stylesheet" href="review.css?v=review-1">
+  <script src="review.js?v=rooms-2" defer></script>
+</head>
+<body class="capture-room">
+  <svg class="icon-definitions" aria-hidden="true"><defs>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-8 8H5l-3 2V11.5a9 9 0 0 1 18 0Z"/><path d="M7 10h8M7 14h5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M7 14h2M13 14h2M7 17h2"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 3-3 6 6"/></symbol>
+    <symbol id="i-sticker" viewBox="0 0 24 24"><path d="M20 13V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h7Zm-7 7v-4a3 3 0 0 1 3-3h4"/><path d="M8 8h.01M15 8h.01M8 12c2 2 4 2 6 0"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+  </defs></svg>
+
+  <div class="app" id="app">
+    <button class="scrim" id="navScrim" aria-label="日付一覧を閉じる" hidden></button>
+    <aside class="sidebar" id="sidebar" aria-label="ログのナビゲーション">
+      <div class="brand"><span class="brand-icon"><svg><use href="#i-chat"/></svg></span><div><h1>トークログ</h1><p>会話を、そのまま読み返す。</p></div><button class="icon-button mobile-only close-nav" id="closeNav" aria-label="一覧を閉じる"><svg><use href="#i-close"/></svg></button></div>
+      <nav class="room-switch" aria-label="OCを切り替える"><a href="index.html">OC① · 大田CEO</a><a href="oc2.html" aria-current="page">OC② · 中林代表</a></nav>
+      <div class="room-card"><span class="room-avatar">OC</span><div><strong>オープンチャット</strong><span>保存されたトーク</span></div></div>
+      <div class="archive-range">2026.09.16 <span>–</span> 10.07</div>
+      <div class="archive-stats"><div><strong>834</strong><span>件の記録</span></div><div><strong>38</strong><span>種類の表示名</span></div></div>
+      <div class="nav-tabs" role="tablist" aria-label="探し方"><button id="dateTab" role="tab" aria-selected="true" aria-controls="dateList">日付から</button><button id="memberTab" role="tab" aria-selected="false" aria-controls="memberList" tabindex="-1">発言者から</button></div>
+      <div class="nav-list" id="dateList" role="tabpanel" aria-labelledby="dateTab"></div>
+      <div class="nav-list members" id="memberList" role="tabpanel" aria-labelledby="memberTab" hidden></div>
+      <div class="sidebar-foot"><svg><use href="#i-lock"/></svg><span>保存されたトークアーカイブ</span></div>
+    </aside>
+
+    <main class="chat-shell" aria-label="トークの全文">
+      <header class="chat-header">
+        <button class="icon-button mobile-only" id="openNav" aria-label="日付・発言者を選ぶ" aria-controls="sidebar" aria-expanded="false"><svg><use href="#i-calendar"/></svg></button>
+        <span class="header-room-icon"><svg><use href="#i-chat"/></svg></span>
+        <div class="chat-title"><h2>OC② · 中林代表</h2><p>834件の記録 <span>·</span> 閲覧専用</p></div>
+        <div class="header-actions"><a class="quick-room" href="index.html" aria-label="OC①へ切り替える">OC①へ</a><button class="icon-button" id="openSearch" aria-label="トークを検索" title="トークを検索"><svg><use href="#i-search"/></svg></button><button class="icon-button" id="openSettings" aria-label="表示設定" title="表示設定"><svg><use href="#i-settings"/></svg></button></div>
+      </header>
+      <div class="reading-strip"><span id="currentDate">2026年9月16日（水）</span><span id="readingCount">1 / 834</span></div>
+      <div id="reviewNotice" class="review-notice" hidden>個人用の確認ラベル · 名前を押して記録できます</div>
+      <div class="thread" id="thread" tabindex="0" aria-label="トーク履歴。上下にスクロールして閲覧できます。">
+        <div class="thread-content" id="threadContent"><div class="archive-intro"><svg><use href="#i-chat"/></svg><strong>トークのはじまり</strong><span>2026年9月16日からの記録</span></div><div id="messages"></div><div class="archive-end"><span>ここまでが保存されているトークです</span><small>2026年10月7日 · 全834件</small></div></div>
+      </div>
+      <footer class="chat-footer"><button id="reviewToggle" class="review-toggle" role="switch" aria-checked="false"><span class="switch-track" aria-hidden="true"></span>確認モード</button><div><button id="goStart">最初へ</button><button id="goEnd">最後へ</button></div></footer>
+    </main>
+
+    <aside class="search-panel" id="searchPanel" aria-label="トーク検索" hidden>
+      <div class="panel-heading"><h2>トークを検索</h2><button class="icon-button" id="closeSearch" aria-label="検索を閉じる"><svg><use href="#i-close"/></svg></button></div>
+      <div class="search-controls"><label class="search-input-wrap"><svg><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="キーワードを入力" aria-label="本文・表示名を検索" autocomplete="off"></label><label class="field-label" for="authorFilter">発言者</label><select id="authorFilter"><option value="">すべての発言者</option></select><div class="search-summary"><span id="resultCount" aria-live="polite">本文・表示名から検索</span><button id="clearSearch" class="text-button" hidden>解除</button></div><div class="result-navigation" id="resultNavigation" hidden><button id="prevResult">前へ</button><span id="resultPosition">0 / 0</span><button id="nextResult">次へ</button></div></div>
+      <div class="results" id="results"><div class="search-empty"><svg><use href="#i-search"/></svg><strong>探したい会話をすぐに</strong><p>言葉や発言者で検索できます。<br>結果を押すと前後の会話も読めます。</p></div></div>
+    </aside>
+  </div>
+
+  <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsTitle">
+    <div class="panel-heading"><h2 id="settingsTitle">表示設定</h2><button class="icon-button" id="closeSettings" aria-label="設定を閉じる"><svg><use href="#i-close"/></svg></button></div>
+    <div class="settings-body"><label class="field-label" for="selfSelect">右側に表示する発言者（この画像ログでは未対応）</label><p class="field-help">選んだ人の発言が緑の吹き出しになります。</p><select id="selfSelect" disabled><option value="">全員を左側に表示</option></select><div class="font-label"><label class="field-label" for="fontSize">文字の大きさ</label><output id="fontValue" for="fontSize">16px</output></div><input type="range" id="fontSize" min="16" max="22" value="16" step="1"><div class="text-preview" id="textPreview">会話を、そのまま読み返す。</div><div class="source-note"><svg><use href="#i-info"/></svg><div><strong>このトークについて</strong><p>表示名・時刻・本文・投稿順は元のログに基づきます。38種類は発言した表示名の数で、部屋の参加者数ではありません。</p><p>プロフィール画像は記録にないため文字アイコンで代用しています。写真3件・スタンプ2件は記録名のみ表示します。</p></div></div></div>
+  </dialog>
+  <dialog id="reviewDialog" class="review-dialog" aria-labelledby="reviewTitle">
+    <div class="panel-heading"><div><p class="review-eyebrow">個人用の確認記録</p><h2 id="reviewTitle"></h2></div><button id="closeReview" class="icon-button" aria-label="確認記録を閉じる"><svg><use href="#i-close"/></svg></button></div>
+    <div class="review-content">
+      <p class="review-explanation">ラベルは確認の優先度です。サクラの認定・確率を表しません。「未判定」も一般参加者と確認済みの意味ではありません。</p>
+      <label class="field-label" for="reviewStatus">確認ラベル</label><select id="reviewStatus"><option value="unreviewed">未判定</option><option value="check">要確認</option><option value="related">関連確認</option></select>
+      <label class="field-label" for="reviewReason">確認理由</label><textarea id="reviewReason" rows="3" maxlength="10000" placeholder="気になった発言や、会話の流れを記録"></textarea>
+      <label class="field-label" for="reviewCaveat">反証・留保</label><textarea id="reviewCaveat" rows="3" maxlength="10000" placeholder="疑問を呈した発言、別の解釈、未確認の点など"></textarea>
+      <label class="field-label" for="reviewMemo">あなたのメモ</label><textarea id="reviewMemo" rows="3" maxlength="10000" placeholder="次に確認したいことなど"></textarea>
+      <section aria-labelledby="evidenceTitle"><h3 id="evidenceTitle">根拠の発言 <span id="evidenceCount"></span></h3><p class="field-help">原画面を見てから根拠に追加してください。検索用の文字は自動抽出です。</p><div id="reviewEvidence"></div></section>
+      <section aria-labelledby="findEvidenceTitle"><h3 id="findEvidenceTitle">発言を探して根拠に追加</h3><label class="field-label" for="evidenceScope">検索範囲</label><select id="evidenceScope"><option value="author">この発言者</option><option value="all">すべての発言者（反応・前後の会話も含む）</option></select><input type="search" id="evidenceQuery" placeholder="本文・表示名・原文IDで絞り込み" aria-label="根拠にする発言を検索"><p id="evidenceMatches" class="field-help" aria-live="polite"></p><div id="evidenceCandidates"></div><button id="moreEvidence" class="review-secondary" hidden>さらに表示</button></section>
+    </div>
+    <footer class="review-footer"><span id="reviewSaveStatus" tabindex="-1" role="status" aria-live="polite"></span><small>このブラウザ内だけに保存します。公開・他端末への同期はされません。ブラウザのデータ削除で消えます。</small></footer>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <noscript>トークの表示にはJavaScriptを有効にしてください。</noscript>
+</body>
+</html>
