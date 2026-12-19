@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="ja">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#11644e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 34 34%22%3E%3Crect width=%2234%22 height=%2234%22 rx=%2210%22 fill=%22%2311644e%22/%3E%3Cpath fill=%22%23eafff4%22 d=%22M8.5 15.6C8.5 5.8 25.5 5.8 25.5 15.6c0 4-3.4 7.7-8.6 7.7L12 26v-4C9.7 20.6 8.5 18.8 8.5 15.6Z%22/%3E%3Cpath stroke=%22%2311644e%22 stroke-width=%222%22 fill=%22none%22 d=%22m13.3 15.3 2.6 2.6 4.8-5.1%22/%3E%3C/svg%3E">
+<title>体験版・招待管理｜OpenChat Moderator</title>
+<style>:root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP",sans-serif;font-synthesis:weight;line-height:1.55;color:#192c29;background:#f4f7f6;--green:#11644e;--muted:#627370;--line:#dfe8e5;--ink:#182e2a;--mint:#e5f5ee;font-size:15px;color-scheme:light}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body:has(dialog[open]){overflow:hidden}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.top,.brand,.topright,.intro,.heading,.toolbar,.field,.caption,.pages,.codeLine,.match,.eventHead{display:flex;align-items:center;gap:10px}
+.heading,.top,.caption,.match,.codeLine,.eventHead{justify-content:space-between}
+.top{min-height:70px}.brand{font-size:18px;font-weight:720;white-space:nowrap;letter-spacing:.035em}
+.logo{width:34px;flex:none}.topright{font-size:13px;gap:22px;min-width:0}
+#loginAs{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#465d57}
+.topright>*:not(#loginAs){white-space:nowrap}
+a,button.text{color:var(--green);text-decoration:none;font-weight:610}
+.intro{margin:32px 0 22px;gap:14px}
+h1{font-size:clamp(24px,3vw,29px);line-height:1.32;font-weight:730;letter-spacing:.04em}
+h2{font-size:18px;letter-spacing:.01em;font-weight:700;line-height:1.4}
+.demoMark{border:1px solid #bcd8cd;border-radius:6px;background:#e8f3ee;color:#346553;font-size:12px;font-weight:600;padding:3px 9px}
+.demoInfo{color:var(--muted);margin:-10px 0 22px;font-size:13px}
+.columns{display:grid;grid-template-columns:minmax(350px, .82fr) minmax(0,1.32fr);gap:24px;align-items:start}
+.card,dialog{background:#fff;border:1px solid var(--line);box-shadow:0 3px 8px #283a3404;border-radius:18px;min-width:0}
+.card{padding:24px 26px 26px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:1px solid #d0deda;min-height:42px;border-radius:10px;background:white;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 15px;transition:background .12s;font-size:14px}
+button:not(:disabled):hover{background:#f3f8f7}
+button:disabled{cursor:default;opacity:.48}
+button.text{border:0;background:none;font-size:13px;padding:0;min-height:32px;flex-shrink:0}
+button.text:hover:not(:disabled),a:hover{text-decoration:underline;background:none}
+button.primary{width:100%;background:var(--green);border-color:var(--green);color:white;font-size:16px;min-height:50px}
+button.primary:not(:disabled):hover{background:#0b513f}
+button#issue{margin:16px 0 0}
+button#manual{font-size:12px}
+input,textarea,select{width:100%;min-width:0;border-radius:10px;border:1px solid #cddbd6;background:white;font-size:16px;padding:11px 12px;line-height:1.45}
+label{display:block;font-size:14px;font-weight:620;margin:20px 0 7px}
+:focus-visible{outline:3px solid #79bda2;outline-offset:2px}
+.field{position:relative;min-width:0;flex:1}
+input::placeholder{color:#7a8d88;opacity:1}
+.field input{padding-left:42px}
+.sprite{position:absolute;width:0;height:0;pointer-events:none;overflow:hidden}
+.icon{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none;flex:none}
+.field .icon{position:absolute;left:14px;color:#78918a;pointer-events:none}
+.capacity{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
+.caption,.small,.capacity p,footer,#who,#availability{font-size:13px;color:var(--muted)}
+.caption{font-variant-numeric:tabular-nums}
+.caption strong{color:var(--ink);font-size:14px}
+.caption b{font-size:18px;color:var(--green);font-weight:680}
+progress{border:0;width:100%;display:block;height:6px;margin:9px 0 13px;overflow:hidden;border-radius:10px;background:#e4eee8;accent-color:#43a682}
+progress::-webkit-progress-bar{background:#e4eee8}
+progress::-webkit-progress-value{background:#43a682;border-radius:10px}
+progress::-moz-progress-bar{background:#43a682}
+.capacity p{line-height:1.8}
+#total{color:var(--muted);font-weight:450;font-size:13px;margin-left:6px}
+.toolbar{margin:17px 0}
+.toolbar input,.toolbar select{padding-top:9px;padding-bottom:9px;height:44px;font-size:15px}
+.toolbar select{width:auto;flex-shrink:0;min-width:100px}
+#availability{margin-bottom:12px;font-weight:600;color:var(--green)}
+#availability.used{color:#965510}
+.row{display:grid;grid-template-columns:minmax(83px,1fr) minmax(85px,1.8fr) minmax(82px,1.25fr) minmax(73px,1fr) 17px;align-items:center;gap:8px;width:100%;font-size:14px;text-align:left;padding:13px 6px;min-height:62px;background:none;border:0;border-bottom:1px solid #e9efed;border-radius:0;font-weight:500}
+.row:last-child{border-bottom:0}
+.row.header{font-size:12px;color:#5b706a;min-height:38px;padding:7px 6px;background:#f5f8f7;font-weight:540;border-radius:6px;border:0}
+.row .staff,.row .nm,.match .nm{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.row .staff{font-size:13px;color:var(--muted)}
+.row .icon{color:#8fa49c;width:16px}
+.idcode,#code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-weight:700;letter-spacing:.055em;font-size:17px;color:#173e35}
+.pill{display:inline-flex;align-items:center;justify-content:center;width:max-content;gap:6px;color:#4d625d;background:#eef2f1;font-size:12px;padding:4px 9px;border-radius:7px;white-space:nowrap;font-weight:630}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.reserved{background:#fff3dc;color:#835403}.sent{background:#e9f1ff;color:#285e99}.joined{background:#e1f5eb;color:#11644e}.blocked{background:#ffedeb;color:#a23731}
+.pages{justify-content:center;margin-top:12px;font-size:13px;gap:18px}.pages button{font-size:13px;min-height:36px}
+.empty{text-align:center;padding:40px 5px 30px;color:var(--muted);font-size:14px}
+footer{text-align:center;margin:28px 0;padding-bottom:env(safe-area-inset-bottom);font-size:12px}
+.warn,#matches,#dialogNote{background:#fff6e4;border-radius:10px;padding:14px 15px;font-size:13px;color:#795216;margin:14px 0 0;line-height:1.75;overflow-wrap:anywhere}
+#alert,#matches.risk,#blockReason,#dialogNote.bad{background:#fff0ed;color:#963a30}
+#alert{margin-bottom:16px}
+#matches strong{font-size:14px}
+#matches p{margin-top:5px}
+.match{margin:7px 0 0;padding:8px;border:1px solid #0001;border-radius:8px;background:white;font-size:12px;flex-wrap:wrap;color:var(--ink);width:100%}
+.match .nm{flex:1;text-align:left}.match .why{flex-basis:100%;text-align:left;font-weight:450;overflow-wrap:anywhere}
+.verified{display:flex;align-items:flex-start;gap:7px;margin-top:12px;font-size:13px}
+input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--green);margin:2px 0 0}
+dialog{width:min(460px,94vw);max-height:93dvh;border:0;padding:0;overflow:auto;color:var(--ink);border-radius:20px;box-shadow:0 24px 88px #051f1e40}
+dialog::backdrop{background:#071c1a73}
+.dialogBody{padding:24px 26px 16px}
+.cross .icon{height:22px;width:22px}.cross{width:32px}
+#who{margin-top:5px;overflow-wrap:anywhere}
+.ticket{margin:18px 0 20px;border-radius:14px;padding:14px 18px 10px;background:#e8f5ee}
+.ticket .caption{color:#386252}
+.codeLine{margin-top:4px}#code{font-size:39px;line-height:1.45}
+.copyCode{color:var(--green);font-size:12px;padding:8px 11px;min-height:38px;border:1px solid #c8e2d4}
+.copyCode .icon{width:16px}
+#message{margin:7px 0 12px;font-size:14px;line-height:1.8;border:1px solid var(--line);background:#fafcfb;padding:12px 15px;border-radius:10px;white-space:pre-wrap;user-select:all}
+.small{margin-top:9px;font-size:12px}
+#dialogNote{background:#eaf6f1;color:var(--green)}
+#stateButtons button,#save{width:100%;margin-top:14px;color:var(--green)}
+#save.alarm{color:#a63329;border-color:#e6b8b4;background:#fff6f5}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:13px}
+summary{cursor:pointer;font-weight:580;font-size:13px;color:#4d645c;padding:3px 0}
+#edit select{margin-top:10px}
+#history{overflow-wrap:anywhere;line-height:1.6;font-size:13px;color:var(--muted)}
+.event{margin-top:12px}.eventHead strong{color:var(--ink)}
+#done{width:100%;margin-top:12px}
+@media(max-width:1000px){.columns{grid-template-columns:minmax(330px,.85fr) minmax(0,1.15fr);gap:16px}.card{padding:19px}.row{grid-template-columns:80px minmax(0,1fr) 80px 16px}.row .staff{display:none}.wrap{width:94%}}
+@media(max-width:780px){.wrap{width:min(580px,92%)}.columns{grid-template-columns:100%;gap:16px}.top{min-height:60px}.brand{font-size:16px;gap:8px}.logo{width:30px}.topright{font-size:12px;gap:12px}.intro{margin:22px 0 16px}.demoInfo{font-size:12px;margin:-6px 0 17px}.capacity{margin-top:17px;padding-top:13px}.caption b{font-size:16px}.capacity p{font-size:12px}.toolbar input,.toolbar select{font-size:16px}.toolbar{gap:8px}.toolbar select{padding:7px 5px}.row{padding:12px 2px;font-size:13px;min-height:54px}.row.header{font-size:11px}.idcode{font-size:16px}.generator label{margin-top:14px}progress{margin:7px 0 10px}footer{text-align:left}.heading h2{font-size:17px}#loginAs{max-width:90px}.dialogBody{padding:18px 20px 14px}}
+@media(max-width:480px){.card{border-radius:15px;padding:16px}.topright{gap:10px}.topright .text,.heading .text{font-size:12px}.toolbar .field input{padding-left:33px;padding-right:3px}.toolbar .field .icon{left:9px;width:17px}.toolbar select{min-width:0;width:101px;padding-left:7px;padding-right:3px}.toolbar input::placeholder{font-size:13px}.row{grid-template-columns:66px minmax(40px,1fr) 75px 14px;gap:5px}.pill{font-size:11px}#loginAs{max-width:76px}.top{gap:4px}.dialogBody{padding:17px}#code{font-size:36px}.row .nm{font-size:14px}#manual{font-size:11px}.heading{gap:5px}.intro{margin-top:18px}.capacity p{line-height:1.65}}
+@media(max-width:365px){#loginAs{max-width:49px}.logo{width:25px}.brand{font-size:14px}.row{gap:4px}.heading h2{font-size:15px}.card{padding:14px}.toolbar select{width:90px}.heading .text{font-size:11px}.copyCode{padding:6px}#code{font-size:32px}}
+</style>
+
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <symbol id="add" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16.5 16.5 5 5"/></symbol>
+  <symbol id="wand" viewBox="0 0 24 24"><path d="m3 18 12-12 3 3-12 12-3-3ZM12 9l3 3M6 2v5M3.5 4.5h5M18 15v5M15.5 17.5h5M20 1v4M18 3h4"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 4V3H5a2 2 0 0 0-2 2v10h1"/></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="iconRefresh" viewBox="0 0 24 24"><path d="M20 9a8.5 8.5 0 1 0-.6 7M20 4v5h-5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+</svg>
+<header><div class="wrap top">
+  <div class="brand"><svg viewBox="0 0 34 34" class="logo" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#11644e"/><path d="M8.5 15.6C8.5 5.8 25.5 5.8 25.5 15.6c0 4-3.4 7.7-8.6 7.7L12 26v-4C9.7 20.6 8.5 18.8 8.5 15.6Z" fill="#eafff4"/><path d="m13.3 15.3 2.6 2.6 4.8-5.1" stroke="#10634e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>OC管理室</span></div>
+  <div class="topright"><span id="loginAs"></span><button class="text" id="reset" hidden>最初に戻す</button></div>
+</div></header>
+<main class="wrap">
+  <div class="intro"><h1>招待管理</h1><span class="demoMark" id="mode">体験版</span></div>
+  <p class="demoInfo" id="demoInfo">架空の名前でお試しください。記録は他の端末には共有されず、再読み込みで消えます。</p>
+  <p class="warn" id="alert" role="alert" hidden></p>
+  <div class="columns">
+    <section class="card generator">
+      <div class="heading"><h2>OC登録名を発行</h2><button id="manual" class="text">発行済みの名前を登録</button></div>
+      <form id="form" autocomplete="off">
+        <label for="lineName">参加者のLINE名</label>
+        <div class="field"><svg class="icon"><use href="#user"/></svg><input id="lineName" autocomplete="off" spellcheck="false" required maxlength="80" placeholder="例　佐藤 はる"></div>
+        <div id="manualBox" hidden><label for="given">使用済みのOC登録名</label><input id="given" maxlength="4" autocapitalize="characters" placeholder="例　MR23" autocomplete="off"></div>
+        <div id="matches" hidden aria-live="polite"></div>
+        <button type="submit" id="issue" class="primary"><svg class="icon"><use href="#wand"/></svg><span id="issueLabel">登録名を生成</span></button>
+      </form>
+      <div class="capacity"><div class="caption"><span>未使用の登録名</span><div><b id="remaining">—</b> / 67,600</div></div><progress id="meter" max="67600" value="0"></progress>
+      <p>英字2文字と数字2桁の組み合わせです。発行時に確保し、取り消した名前も再利用しません。</p></div>
+    </section>
+    <section class="card book">
+      <div class="heading"><h2>発行台帳 <span id="total"></span></h2><button class="text" id="refresh"><svg class="icon"><use href="#iconRefresh"/></svg>更新</button></div>
+      <div class="toolbar"><div class="field"><svg class="icon"><use href="#search"/></svg><input id="q" type="search" maxlength="100" autocomplete="off" aria-label="台帳を検索" placeholder="LINE名・OC登録名"></div>
+        <select id="filter" aria-label="状態で絞り込む"><option value="">すべて</option></select>
+      </div>
+      <p id="availability" role="status" hidden></p>
+      <div class="row header" aria-hidden="true"><span>OC登録名</span><span>LINE名</span><span class="staff">発行担当</span><span>状態</span><span></span></div>
+      <div id="rows"></div>
+      <div class="pages" id="pages" hidden><button id="prev">前へ</button><span id="page"></span><button id="next">次へ</button></div>
+    </section>
+  </div>
+  <footer>案内は担当者がLINEで送信します。台帳の操作だけで送信や強制退会が行われることはありません。</footer>
+</main>
+<dialog id="detail" aria-labelledby="detailTitle">
+  <div class="dialogBody">
+    <div class="heading"><h2 id="detailTitle">招待の詳細</h2><button class="text cross" id="dismiss" aria-label="閉じる"><svg class="icon"><use href="#close"/></svg></button></div>
+    <p id="who"></p>
+    <div class="ticket"><div class="caption"><span>OC登録名</span><span id="badge"></span></div>
+      <div class="codeLine"><span id="code"></span><button class="copyCode" id="copyCode"><svg class="icon"><use href="#copy"/></svg>登録名のみ</button></div>
+    </div>
+    <div id="guide">
+      <div class="caption"><strong>LINEで送る案内文</strong></div>
+      <p id="message"></p>
+      <button class="primary" id="copyMessage"><svg class="icon"><use href="#copy"/></svg>案内文をコピー</button>
+      <p class="small">送信後に「連絡済み」に変更してください。</p>
+    </div>
+    <section id="copyFallback" hidden><label for="manualCopy">選択した文字をコピーしてください</label><textarea id="manualCopy" rows="3" readonly></textarea></section>
+    <p id="dialogNote" role="status" hidden></p>
+    <p id="blockReason" class="warn" hidden></p>
+    <div id="stateButtons"></div>
+    <details id="editDetails">
+      <summary>状態を変更</summary>
+      <form id="edit">
+        <select id="newState" aria-label="変更する状態"></select>
+        <div id="reasonBox" hidden><label for="reason">変更理由</label><input id="reason" autocomplete="off" maxlength="160"></div>
+        <p id="meaning" class="small"></p>
+        <button type="submit" id="save">台帳に記録する</button>
+      </form>
+    </details>
+    <details id="historyBox"><summary>操作履歴</summary><div id="history"></div></details>
+    <button id="done" class="text">閉じる</button>
+  </div>
+</dialog>
+<script>
+(function(){
+"use strict";
+// Shared by the local demo, the browser panel and the SQLite API.
+const capacity = 26 * 26 * 100;
+const labels = {
+  reserved: '発行済み', sent: '連絡済み', joined: '参加済み',
+  left: '退会', blocked: '出禁', cancelled: '取消'
+};
+function key(v) {
+  return String(v ?? '').normalize('NFKC').toLowerCase()
+    .replace(/[\s\u200B-\u200F\u2060\uFEFF]/gu, '');
+}
+function clean(v, length = 80) {
+  if (typeof v !== 'string' || !key(v) || v.length > length ||
+      /[\p{Cc}\u2028-\u202E\u2066-\u2069]/u.test(v))
+    throw new Error('入力内容と文字数を確認してください。');
+  return v.trim();
+}
+function normalizeCode(v) {
+  if (v == null || v === '') return '';
+  if (typeof v !== 'string') throw new Error('登録名を確認してください。');
+  const s = v.trim().normalize('NFKC').toUpperCase();
+  if (!/^[A-Z]{2}[0-9]{2}$/.test(s)) throw new Error('英字2文字と数字2桁で入力してください。');
+  return s;
+}
+function codeAt(n) {
+  return String.fromCharCode(65 + Math.floor(n / 2600), 65 + Math.floor(n / 100) % 26)
+    + String(n % 100).padStart(2, '0');
+}
+function unused(start, taken) {
+  for (let i = 0; i < capacity; i++) {
+    const code = codeAt((start + i) % capacity);
+    if (!taken(code)) return code;
+  }
+  throw new Error('登録名をすべて使用しました。');
+}
+function reviewOf(entries) {
+  return entries.map(e => e.code + '-' + e.revision).sort().join('.');
+}
+function publicEntry(r) {
+  const {code, name, operator, state, created, updated, revision, note, updatedBy} = r;
+  return {code, name, operator, state, created, updated, revision, note, updatedBy};
+}
+function invitation(code) {
+  return 'オープンチャットに参加する際は、ニックネームを「' + code +
+    '」に設定してください。\n英字は半角の大文字、数字は半角でお願いします。';
+}
+function allowed(current, owner) {
+  const basic = {reserved:['sent','joined','cancelled'],sent:['joined','reserved','cancelled'],
+    joined:['left'],left:[],cancelled:[],blocked:[]};
+  const choices = basic[current] ?? [];
+  if (!owner) return choices;
+  if (current === 'blocked') return ['left'];
+  if (current === 'cancelled') return [];
+  return [...choices, 'blocked'];
+}
+function verifyChange(row, input, owner) {
+  if (!row || row.revision !== input.revision) throw new Error('他の担当者が更新しました。最新の記録を確認してください。');
+  if (!allowed(row.state, owner).includes(input.state)) throw new Error('この変更は許可されていません。');
+  return input.state === 'blocked' || row.state === 'blocked' ? clean(input.note, 160) : '';
+}
+function matchResult(entries) {
+  const top = entries.slice().sort((a,b) => Number(b.state === 'blocked') - Number(a.state === 'blocked') || b.updated - a.updated);
+  return {matches: top.slice(0,10).map(publicEntry), count: top.length, review: reviewOf(top)};
+}
+
+// This copy has no server connection. Only generated into the self-contained demo.
+const demo = (() => {
+  const person = {name:'担当 A', owner:true};
+  const records = new Map(), replay = new Map();
+  const matches = name => matchResult([...records.values()].filter(r=>key(clean(name))===key(r.row.name)).map(r=>r.row));
+  function snapshot(code) {
+    if(!records.has(code)) throw new Error('登録名を確認してください。');
+    return JSON.parse(JSON.stringify(records.get(code)));
+  }
+  function add(code,name,operator,state,note='',ago=0) {
+    const at = Date.now()-ago;
+    const row={code,name,operator,state,created:at,updated:at,revision:1,note,updatedBy:operator};
+    records.set(code,{row,history:[{at,operator,state,note,revision:1}]});
+  }
+  add('BF25','サンプル山田','担当 B','blocked','時間外の発言が3回',4000000);
+  add('MR23','ユウ','担当 A','joined','',3000000);
+  add('KT08','みどり','担当 B','sent','',2000000);
+  add('NH67','りょう','担当 A','reserved','',1000000);
+  return (method,d)=>{
+    if(method==='match')return matches(d.name);
+    if(method==='entry')return snapshot(d.code);
+    if(method==='list') {
+      const all=[...records.values()].map(e=>e.row).reverse(),q=key(d.query);
+      const filtered=all.filter(r=>(!d.filter||d.filter===r.state)&&(key(r.name).includes(q)||key(r.code).includes(q)));
+      const last=Math.max(0,Math.ceil(filtered.length/10)-1),page=Math.min(d.page,last);
+      return {person,total:all.length,found:filtered.length,last,page,rows:filtered.slice(10*page,10*page+10),
+        lookup:/^[a-z]{2}\d{2}$/.test(q)?records.has(q.toUpperCase()):null};
+    }
+    if(method==='issue'){
+      if(replay.has(d.requestId))return snapshot(replay.get(d.requestId));
+      const name=clean(d.name),matched=matches(name);
+      if(matched.count&&matched.review!==d.review)return matched;
+      const code=normalizeCode(d.code)||unused(Math.floor(Math.random()*capacity),c=>records.has(c));
+      if(records.has(code))throw new Error('その登録名は使用済みです。台帳を確認してください。');
+      add(code,name,person.name,'reserved',matched.count?'同名の別人と確認':'');
+      replay.set(d.requestId,code);
+      return snapshot(code);
+    }
+    if(method==='change'){
+      const item=records.get(d.code),row=item.row;
+      const note=verifyChange(row,d,person.owner);
+      Object.assign(row,{state:d.state,note,updated:Date.now(),updatedBy:person.name,revision:row.revision+1});
+      item.history.unshift({operator:person.name,at:row.updated,note,state:row.state,revision:row.revision});
+      return snapshot(d.code);
+    }
+    throw new Error('操作を確認してください。');
+  };
+})();
+
+
+const $ = id => document.getElementById(id);
+const node = (tag, text='', cls='') => {
+  const n = document.createElement(tag); n.textContent=text; n.className=cls; return n;
+};
+const show = (n,text='')=>{n.textContent=text;n.hidden=!text;};
+const date = t => new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',
+  hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(t);
+const pill = state=>node('span', labels[state], 'pill '+state);
+
+
+let user, busy=false, manual=false, page=0, listSeq=0, review='', seq=0, searchTimer, reviewTimer, requestId='', current;
+let lastList='', currentLoading=0;
+async function call(method,d={}) { return demo(method,d); }
+const report = e => {
+  const msg=e instanceof TypeError?'通信を確認して、もう一度お試しください。':e.message;
+  if($('detail').open){$('dialogNote').className='bad';show($('dialogNote'),msg);}
+  else show($('alert'), msg);
+};
+const note = text=>{$('dialogNote').className='';show($('dialogNote'),text);};
+const run = fn=>{void Promise.resolve().then(fn).catch(report);};
+const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+function issueReady(){
+  $('issue').disabled=busy || !user || !key($('lineName').value) ||
+    (manual&&!$('given').value.trim()) || (!!review && !$('distinct')?.checked);
+}
+function displayMatches(result) {
+  const box=$('matches');
+  box.replaceChildren();
+  review=result?.review || '';
+  box.hidden=!review;
+  issueReady();
+  if(!review)return;
+  const risk=result.matches.some(r=>r.state==='blocked');
+  box.className=risk?'risk':'';
+  box.append(node('strong',risk?'同じLINE名に出禁の記録があります':'同じLINE名が'+result.count+'件あります'));
+  box.append(node('p','記録を開いて確認してください。同じ方には新しく発行しません。'));
+  for(const r of result.matches){
+    const b=node('button','','match'); b.type='button';
+    b.append(node('span',r.code,'idcode'),node('span',r.name,'nm'),pill(r.state));
+    if(r.note)b.append(node('span',r.note,'why'));
+    b.onclick=()=>openEntry(r.code);
+    box.append(b);
+  }
+  if(result.count>10)box.append(node('p','残りの記録は台帳で検索できます。'));
+  const check=node('input');check.id='distinct';check.type='checkbox';check.onchange=issueReady;
+  const label=node('label','','verified');label.append(check,node('span','同名の別人だと確認しました'));
+  box.append(label);issueReady();
+}
+function changedName(){
+  if(busy)return;
+  show($('alert'));requestId='';displayMatches(null);clearTimeout(reviewTimer);
+  const id=++seq,name=$('lineName').value;
+  if(!key(name))return;
+  reviewTimer=setTimeout(()=>run(async()=>{
+    const r=await call('match',{name});if(id===seq)displayMatches(r);
+  }),200);
+}
+$('lineName').oninput=changedName;
+$('given').oninput=()=>{requestId='';issueReady();};
+function changeMode(b) {
+  manual=b;$('manualBox').hidden=!b;$('given').required=b;$('given').value='';
+  $('manual').textContent=b?'自動生成に戻る':'発行済みの名前を登録';
+  $('issueLabel').textContent=b?'既存の登録名を保存':'登録名を生成';
+  requestId='';issueReady();
+}
+$('manual').onclick=()=>{changeMode(!manual);$('lineName').focus();};
+$('form').onsubmit=e=>{
+  e.preventDefault();if(busy||$('issue').disabled)return;
+  ++seq;clearTimeout(reviewTimer);busy=true;show($('alert'));issueReady();
+  for (const id of ['manual','lineName','given'])$(id).disabled=true;
+  run(async()=>{
+    try{
+      const name=clean($('lineName').value),code=manual?normalizeCode($('given').value):'';
+      requestId ||= newId();
+      const r=await call('issue',{name,code,review:$('distinct')?.checked?review:'',requestId});
+      if(r.matches){displayMatches(r);return;}
+      $('lineName').value='';displayMatches(null);requestId='';
+      $('q').value='';$('filter').value='';page=0;
+      changeMode(false);
+      displayEntry(r,true);
+      await list();
+    } finally {
+      busy=false;for(const id of ['manual','lineName','given'])$(id).disabled=false;issueReady();
+    }
+  });
+};
+function drawList(response){
+  const {rows,found,total,person,lookup,last}=response;
+  page=response.page;user=person;
+
+  $('loginAs').textContent=user.name;
+  $('total').textContent=total.toLocaleString('ja-JP')+'件';
+  $('remaining').textContent=(capacity-total).toLocaleString('ja-JP');$('meter').value=capacity-total;
+  $('meter').setAttribute('aria-label','未使用の登録名');
+  const avail=$('availability');
+  show(avail,lookup===null?'':key($('q').value).toUpperCase()+(lookup?' は使用済みです。':' は未使用です。'));
+  avail.className=lookup?'used':'';
+  const box=$('rows');box.replaceChildren();
+  if(!rows.length)box.append(node('p',total?'条件に合う登録がありません。':'登録名を発行すると、ここに表示されます。','empty'));
+  for(const r of rows){
+    const b=node('button','','row');b.type='button';
+    const arrow=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    arrow.setAttribute('class','icon');arrow.setAttribute('aria-hidden','true');
+    const use=document.createElementNS(arrow.namespaceURI,'use');use.setAttribute('href','#arr');arrow.append(use);
+    b.append(node('span',r.code,'idcode'),node('span',r.name,'nm'),node('span',r.operator,'staff'),pill(r.state),arrow);
+    b.title=r.name+' / '+date(r.created)+' / '+r.operator;
+    b.onclick=()=>openEntry(r.code);box.append(b);
+  }
+  $('pages').hidden=!last;$('prev').disabled=!page;$('next').disabled=page>=last;
+  $('page').textContent=found+'件　'+(page+1)+' / '+(last+1);
+  issueReady();
+}
+async function list(){
+  const id=++listSeq;
+  const result=await call('list',{query:$('q').value,filter:$('filter').value,page});
+  if(id!==listSeq)return;
+  const sig=JSON.stringify(result);
+  if(sig!==lastList){lastList=sig;drawList(result);}
+}
+$('refresh').onclick=()=>{show($('alert'));lastList='';run(list);};
+$('q').oninput=()=>{++listSeq;page=0;lastList='';clearTimeout(searchTimer);searchTimer=setTimeout(()=>run(list),120);};
+$('filter').onchange=()=>{page=0;run(list);};
+$('prev').onclick=()=>{page--;run(list);};$('next').onclick=()=>{page++;run(list);};
+function openEntry(code){
+  const id=++currentLoading;show($('alert'));
+  run(async()=>{const r=await call('entry',{code});if(id===currentLoading)displayEntry(r);});
+}
+function displayEntry(info,fresh=false) {
+  ++currentLoading;
+  const r=info.row;current=r;note('');$('copyFallback').hidden=true;
+  $('detailTitle').textContent=fresh?'登録名を確保しました':'招待の詳細';
+  $('who').textContent='LINE名　'+r.name+'　／　発行担当　'+r.operator;
+  $('code').textContent=r.code;$('badge').replaceChildren(pill(r.state));
+  const canContact=['reserved','sent'].includes(r.state);
+  $('guide').hidden=!canContact;$('copyCode').hidden=!canContact;
+  $('message').textContent=canContact?invitation(r.code):'';
+  $('guide').querySelector('.small').textContent=r.state==='sent'?'連絡済みです。必要な場合だけ再送してください。':'送信後に「連絡済み」に変更してください。';
+  show($('blockReason'),r.state==='blocked'?'出禁理由　'+r.note:'');
+  $('historyBox').open=false;$('editDetails').open=false;
+  const list=$('history');list.replaceChildren();
+  for(const e of info.history){
+    const event=node('div','','event'),head=node('div','','eventHead');
+    head.append(node('strong',labels[e.state]+'　'+e.operator),node('span',date(e.at)));
+    event.append(head);if(e.note)event.append(node('p',e.note));list.append(event);
+  }
+  const choices=allowed(r.state,user.owner);
+  const fast={reserved:'sent',sent:'joined'}[r.state];
+  const area=$('stateButtons');area.replaceChildren();
+  if(fast){
+    const b=node('button',fast==='sent'?'連絡済みにする':'参加を確認した');
+    b.id='markNext';b.onclick=()=>change(fast);area.append(b);
+  }
+  const others=choices.filter(c=>c!==fast);
+  $('editDetails').hidden=!others.length;
+  $('newState').replaceChildren(new Option('変更する状態を選択',''));
+  for(const c of others)$('newState').add(new Option(r.state==='blocked'?'出禁を解除して退会扱いにする':labels[c],c));
+  updateEdit();
+  if(!$('detail').open)$('detail').showModal();
+  $('detail').scrollTop=0;
+}
+function updateEdit(){
+  const state=$('newState').value, need=state==='blocked'||current.state==='blocked';
+  $('save').className=state==='blocked'?'alarm':'';
+  $('save').disabled=!state;$('reasonBox').hidden=!state||!need;
+  $('reason').required=!!state&&need;$('reason').value='';
+  $('meaning').textContent=state==='blocked'?'出禁を台帳に記録し、次回から同名の発行時に警告します。LINE上の強制退会は行いません。':
+    state==='cancelled'?'取り消すと、登録名は再利用できません。':
+    state==='left'?'台帳の状態だけを更新します。':'';
+}
+$('newState').onchange=updateEdit;
+$('edit').onsubmit=e=>{e.preventDefault();if($('newState').value)change($('newState').value);};
+function change(state) {
+  if(busy)return;busy=true;
+  const row=current;
+  run(async()=>{
+    try{
+      const r=await call('change',{code:row.code,revision:row.revision,state,note:$('reason').value});
+      if($('detail').open&&current===row){displayEntry(r);note('「'+labels[state]+'」に更新しました。');}
+    }catch(e){
+      if($('detail').open&&current===row)displayEntry(await call('entry',{code:row.code}));
+      throw e;
+    }finally{
+      busy=false;issueReady();if($('lineName').value)changedName();await list();
+    }
+  });
+}
+function close(){ $('detail').close(); }
+$('done').onclick=$('dismiss').onclick=close;
+$('detail').onclose=()=>{current=null;};
+async function copy(text) {
+  // The address book and the staff name are never placed in the invitation.
+  $('copyFallback').hidden=true;
+  try{
+    await navigator.clipboard.writeText(text);
+    note('コピーしました。');
+  }catch{
+    $('copyFallback').hidden=false;const field=$('manualCopy');
+    field.value=text;field.focus();field.select();field.setSelectionRange(0,text.length);
+    try{if(document.execCommand('copy')){$('copyFallback').hidden=true;note('コピーしました。');}}catch{}
+  }
+}
+$('copyCode').onclick=()=>copy(current.code);
+$('copyMessage').onclick=()=>copy(invitation(current.code));
+
+for(const [value,title] of Object.entries(labels))$('filter').add(new Option(title,value));
+$('reset').hidden=false;
+$('reset').onclick=()=>location.reload();
+issueReady();run(list);
+
+})();
+</script></body></html>
