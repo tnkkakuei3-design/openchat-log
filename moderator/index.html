@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="ja">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#f5f7f7">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23007860'/%3E%3Cpath fill='white' d='M7 15a9 8 0 1 1 9 8l-5 3v-4a9 8 0 0 1-4-7Z'/%3E%3Cpath fill='none' stroke='%23007860' stroke-width='2' d='m12 15 3 3 5-6'/%3E%3C/svg%3E">
+<title>OC管理室・体験版</title>
+<style>:root{--ink:#182e2b;--pine:#00775c;--muted:#657973;--bg:#f5f7f7;--line:#e2e9e7;--mist:#e5f5ef;--rose:#b04441;--side:228px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP",sans-serif;color-scheme:light;line-height:1.6;color:var(--ink);background:var(--bg);font-size:14px;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}body,p,h1,h2,h3,button{margin:0}
+body:has(dialog[open]){overflow:hidden}
+h1,h2,h3{line-height:1.4;letter-spacing:.015em}
+h1{font-size:26px;font-weight:730}h2{display:flex;align-items:center;gap:9px;font-size:17px}h2 svg,h3 svg{color:var(--pine)}h3{font-size:14px;margin-top:18px}
+small,.muted,footer,.empty{font-size:12px;font-weight:400;color:var(--muted)}
+.muted{margin-top:10px;line-height:1.8}footer{text-align:center;margin-top:32px}.empty{padding:36px 4px;text-align:center}
+button,input,textarea,select{font:inherit;color:inherit}
+button,a{cursor:pointer;color:inherit;border:0;background:transparent;padding:0;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:7px;font-weight:600;transition:background .13s ease}
+button:disabled{opacity:.45;cursor:default}button:active:not(:disabled){transform:translateY(1px)}
+:focus-visible{outline:3px solid #7acaaa;outline-offset:2px}svg{flex:none}
+button:focus:not(:focus-visible){outline:none}
+.primary,.outline{min-height:42px;padding:9px 15px;border-radius:10px;font-size:14px;line-height:1.4;white-space:nowrap;max-width:100%}
+.primary{background:var(--pine);border:1px solid var(--pine);color:white;box-shadow:0 2px 4px #1527270b}.primary:hover:not(:disabled){background:#005c48}
+.outline{background:white;border:1px solid #d5e1dd;color:#245445}.outline:hover:not(:disabled),.tr:hover,button.event:hover,.waiting:hover,.nav:hover,.as:hover,.bare:hover{background:#f2f7f5}
+.text{color:var(--pine);font-size:13px;gap:4px;min-height:32px;white-space:nowrap}.text:hover{text-decoration:underline}.full{width:100%;margin-top:12px}
+.danger{color:var(--rose)}.alertBtn,.alertBtn:hover:not(:disabled){background:#ae3d37;border-color:#ae3d37}
+.bare{width:34px;height:34px;border-radius:10px}
+.between,.title,.actions,.event,.room,.account,.as,.brand,.phone,.demo,.botRows>div,.facts>div,.saveBar,.switch,.pager{display:flex;align-items:center;gap:12px}
+.between,.title,.saveBar,.switch,.botRows>div,.facts>div{justify-content:space-between}.actions{gap:9px;margin-top:16px}.actions>*{flex:1}
+.phone,.dock{display:none}
+aside{position:fixed;inset:0 auto 0 0;width:var(--side);background:white;border-right:1px solid var(--line);padding:30px 18px 20px;display:flex;flex-direction:column;gap:22px;overflow:auto}
+.brand{gap:10px;font-size:19px;font-weight:750;letter-spacing:.015em;white-space:nowrap}
+aside .brand{padding-left:10px}.room{padding:12px;border:1px solid var(--line);font-size:13px;font-weight:560;color:#3e574f;background:#f8faf9;border-radius:10px;gap:8px}.room span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+aside nav,.menu,.vertical,.sideEnd{display:grid;gap:4px}.sideEnd{margin-top:auto;gap:16px}.sideEnd .text{justify-content:flex-start;padding-left:10px;color:var(--muted);font-weight:500}
+.nav{padding:12px 14px;gap:12px;color:#50645f;justify-content:flex-start;letter-spacing:.01em;font-size:14px;font-weight:540;border-radius:10px}
+.nav.active,.nav.active:hover{background:#e3f4ee;color:#006c54;font-weight:680}
+hr{width:100%;border:none;border-top:1px solid var(--line);margin:12px 0}
+.as{width:100%;min-width:0;justify-content:flex-start;padding:12px 6px 0;border-top:1px solid var(--line);gap:10px}
+.account{flex-direction:column;align-items:start;gap:0;text-align:left;line-height:1.6;overflow-wrap:anywhere;min-width:0;font-size:13px}
+.as svg{margin-left:auto;color:#71857e}.face,.eventIcon{display:flex;align-items:center;justify-content:center;background:#deeee8;color:#12634f;border-radius:50%;width:34px;height:34px;flex:none;font-size:14px;font-weight:660}
+main{width:min(calc(100% - var(--side)),1310px);margin-left:max(var(--side),calc((100% + var(--side) - 1310px)/2));padding:24px clamp(22px,3vw,50px) 32px}
+.demo{font-size:12px;color:#5f706b;line-height:1.5;gap:10px}.demo>span{color:#51645f;background:#e4ebe8;padding:3px 8px;border-radius:6px;white-space:nowrap;font-weight:630}.demo button{margin-left:auto;font-size:12px}
+.title{margin:16px 0 23px}.title .primary{padding-inline:19px}
+.metrics,.pair,.invGrid,.rulesGrid,.split,.statgrid{display:grid;gap:18px;align-items:start}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pair{grid-template-columns:minmax(0,1.72fr) minmax(308px,1fr);margin-top:20px;gap:20px}
+.box,.metric{background:#fff;border:1px solid var(--line);border-radius:16px;min-width:0;box-shadow:0 2px 5px #244d4303}
+.box{padding:22px 24px}
+.metric{position:relative;flex-direction:column;align-items:start;gap:9px;padding:17px 20px 15px}
+.metric:hover{border-color:#9ebeb3}.metric div{display:flex;align-items:center;gap:9px;color:#4e635d;font-size:13px;font-weight:550}
+.metric div svg{width:30px;height:30px;padding:6px;border-radius:9px;background:#e3f5ef;color:#008564}.metric.blue div svg{color:#3c6cba;background:#e9f2ff}.metric.red div svg{background:#fff0ee;color:#b84943}.metric.violet div svg{color:#6d5caa;background:#f0effb}
+.metric>svg{position:absolute;right:16px;top:24px;color:#92a59e}
+.metric strong{font-size:30px;line-height:1.2;font-weight:660;letter-spacing:-.02em}.metric strong span{font-size:13px;color:var(--muted);margin-left:7px;font-weight:450}
+.pair .box{height:100%}.segment{display:flex;padding:3px;border-radius:8px;background:#f1f5f4}.segment button{padding:5px 11px;background:transparent;font-size:12px;color:var(--muted);border-radius:6px}.segment button.on{background:white;color:#1f4b40;box-shadow:0 1px 3px #193a3120}
+.chartTop{display:flex;align-items:center;gap:12px;margin:5px 0 13px}.chartTop b{font-size:25px;font-weight:670}
+#pointInfo{font-size:12px;background:#e8f7f1;padding:4px 10px;border-radius:6px;margin-left:auto;color:#006d54}
+.plot{display:flex;gap:8px;align-items:flex-start}.axis{display:flex;flex-direction:column;justify-content:space-between;max-width:60px;height:158px;padding-top:3px;align-items:flex-end;color:var(--muted);font-size:11px}
+.plotBody{flex:1;min-width:0}.plotBody svg{width:100%;height:156px;display:block;overflow:visible}
+.ticks{display:flex;justify-content:space-between;margin:2px -10px 0}.tick{height:22px;color:var(--muted);font-size:11px;font-weight:480}.tick:hover{color:var(--pine);text-decoration:underline}
+.botCard{display:flex;flex-direction:column}.botRows{margin:12px 0 auto}.botRows>div,.facts>div{padding:10px 0;border-bottom:1px solid #eef1f0;font-size:13px;gap:5px}.botRows>div:last-child,.facts>div:last-child{border:0}.botRows span,.facts span{color:var(--muted);white-space:nowrap}.botRows b,.facts b{font-weight:600;overflow-wrap:anywhere;text-align:right}.botFoot{text-align:center;margin:8px 0 -5px}
+.tag{display:inline-flex;gap:6px;align-items:center;width:fit-content;font-size:12px;font-weight:590;background:#f0f3f2;color:#536660;padding:4px 9px;white-space:nowrap;border-radius:20px}.tag:before{content:"";height:6px;width:6px;border-radius:50%;background:currentColor}
+.joined,.eventIcon.ok{background:#e1f5ed;color:#02775a}.reserved{background:#fff2da;color:#8d5c0e}.sent,.eventIcon.invite{background:#eaf2ff;color:#3664a0}.blocked,.eventIcon.ban{background:#ffedeb;color:#a73f39}
+.event,.waiting,.tr{width:100%;justify-content:flex-start;text-align:left;padding:13px 2px;border-bottom:1px solid #edf1ef;border-radius:0;font-size:13px;font-weight:520}
+.event:last-child,.waiting:last-child,.tr:last-child{border-bottom:0}.event .grow,.clip{flex:1;min-width:0;overflow-wrap:anywhere}
+.event .grow small,.mini small{display:block;font-size:11px;margin-top:3px}.grow .code{margin-right:4px;font-size:14px}
+.event time{color:var(--muted);font-size:12px;white-space:nowrap;margin-left:auto}
+.code,.ticket strong{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:.04em;color:#143f36;font-size:15px}
+.waiting{gap:14px;padding:15px 2px}.clip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.invGrid{grid-template-columns:minmax(325px,.82fr) minmax(0,1.4fr)}
+.compose,.register{min-width:0}.compose h2{font-size:16px}.compose .text{font-size:12px}
+input,select,textarea{border-radius:9px;border:1px solid #cfdcd7;background:white;width:100%;padding:10px 12px;min-width:0;font-size:15px;line-height:1.5}
+input::placeholder,textarea::placeholder{color:#748882}textarea{resize:vertical}
+input[type="time"]{appearance:none;min-height:45px}input[type="time"]::-webkit-date-and-time-value{text-align:left}
+.field{display:block;margin-top:15px}.field>span{display:block;font-size:13px;font-weight:570;margin-bottom:6px}
+#issue,#copyMessage{min-height:48px}.pool,.saveBar{border-top:1px solid var(--line);padding-top:17px;margin-top:20px}.pool span{color:var(--muted);font-size:13px}.pool strong{color:var(--pine)}
+progress{width:100%;border:none;background:#ecf3f0;height:5px;border-radius:4px;appearance:none;overflow:hidden;display:block;margin:10px 0}progress::-webkit-progress-bar{background:#ecf3f0}progress::-webkit-progress-value{background:#52ac91}
+.search{display:flex;gap:10px;margin:15px 0}.search label{position:relative;display:flex;align-items:center;flex:1}.search svg{position:absolute;left:11px;color:#638176}.search input{padding-left:35px}.search select{width:auto;flex-shrink:0}.search label,.cell{min-width:0}#results{scroll-margin-top:80px}.tablehead,.tr{display:grid;align-items:center;gap:8px;padding:14px 10px}
+.tablehead{background:#f5f8f7;color:var(--muted);font-size:12px;padding:10px;border-radius:7px}
+.people{grid-template-columns:80px minmax(90px,1.6fr) repeat(4,minmax(55px,1fr)) 85px 18px}
+.invite{grid-template-columns:76px 1.2fr 1fr 75px 18px}.ban{grid-template-columns:90px 1.2fr 2fr 90px 18px}
+.cell{overflow-wrap:anywhere}.cell small{display:none}.tr>svg{color:#98ada6;justify-self:end}
+.pager{justify-content:center;padding-top:16px}.pager .outline{font-size:12px;padding:7px 14px;min-height:34px}
+.rulesGrid,.split{grid-template-columns:repeat(2,minmax(0,1fr))}.split{gap:14px}.rulesGrid .box{height:100%}
+.switch{padding:18px 0 6px;font-size:14px;font-weight:510;cursor:pointer}.switch input{appearance:none;cursor:pointer;background:#b7c7c1;width:42px;height:24px;border:0;border-radius:20px;padding:3px;flex:none;margin:0}.switch input:before{content:"";display:block;transition:transform .13s;width:18px;height:18px;background:white;border-radius:50%}.switch input:checked{background:var(--pine)}.switch input:checked:before{transform:translateX(18px)}
+.saveBar .muted{margin:0;max-width:70%}.menu{margin-top:13px}
+dialog{width:min(460px,94%);max-width:94vw;max-height:92dvh;padding:0;background:white;border:none;border-radius:19px;color:var(--ink);box-shadow:0 24px 80px #0a28203b;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0a231f66}.dlg{padding:22px 25px 24px;overflow-wrap:anywhere}.dlg>.between{margin-bottom:14px}.dlg>p{margin-top:9px}
+.ticket,.caution,.subBox,.message,#note{margin:15px 0;padding:14px 16px;border-radius:11px;font-size:13px;background:#f2f7f5;line-height:1.75}
+.ticket{background:#e9f6f1;color:#3d6d60}.ticket strong{font-size:32px;line-height:1.5}.ticket .outline{font-size:12px;padding:7px 10px;min-height:36px}
+.message{margin:9px 0 0;white-space:pre-line;user-select:all;background:#f7f9f9;border:1px solid var(--line)}
+.caution{color:#865712;background:#fff5e2}.caution.red,#note.bad{color:#99332f;background:#fff0ee}.caution.safe,#note{background:#e5f5ec;color:#125840}
+#note{position:sticky;top:3px;z-index:2;white-space:pre-wrap}.match{width:100%;padding:9px;margin:7px 0;flex-wrap:wrap;background:#fff;justify-content:start;color:var(--ink);border:1px solid #0001;border-radius:7px;font-size:12px}
+.caution label{display:flex;align-items:center;gap:4px}.caution input[type="checkbox"]{width:17px;flex:none;accent-color:var(--pine);height:17px}
+.statgrid{grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--line);background:var(--line);border-radius:10px;overflow:hidden;margin:14px 0}.statgrid span{font-size:12px;color:var(--muted);padding:10px 12px;background:white}.statgrid b{display:block;color:var(--ink);font-size:17px}
+details{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;color:var(--pine);font-weight:600;font-size:13px}.mini{padding:8px 0;font-size:13px;border-bottom:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:15;color:#fff;background:#163f34;border-radius:10px;padding:12px 18px;width:max-content;max-width:90vw;font-size:14px;box-shadow:0 7px 24px #0002}#toast.bad{background:#91332b}
+@media(max-width:1150px){:root{--side:196px}.box{padding:20px}.pair,.metrics,.invGrid,.rulesGrid{gap:14px}.pair{grid-template-columns:minmax(0,1fr) 304px}.metric{padding:16px}.metric>svg{right:8px}.tick.minor{visibility:hidden}aside{padding-inline:13px}.invGrid{grid-template-columns:1fr}.compose{width:100%}.people{grid-template-columns:74px minmax(75px,1.3fr) repeat(4,minmax(47px,1fr)) 74px 16px}}
+@media(max-width:970px){:root{--side:0px}aside{display:none}.phone,.dock{display:flex;position:fixed;left:0;right:0;z-index:4;justify-content:space-between;background:#fff}
+.phone{top:0;padding:0 4%;height:58px;border-bottom:1px solid var(--line)}.phone .brand{font-size:17px}.phone .brand svg{width:30px}.phone .as{width:auto;max-width:50%;border:0;padding:0;gap:8px}.phone .as .face{width:28px;height:28px;font-size:12px}.phone .as .account{white-space:nowrap;text-overflow:ellipsis;display:block;overflow:hidden;font-size:13px}.phone .account small{display:none}
+.dock{bottom:0;gap:4px;border-top:1px solid var(--line);padding:6px 3% calc(5px + env(safe-area-inset-bottom));box-shadow:0 -2px 24px #17332805}
+.dock .nav{flex:1;justify-content:center;flex-direction:column;font-size:11px;gap:2px;min-height:49px;padding:6px 0 3px}.dock .nav.active{background:white;color:#008062}.dock .nav.active svg{stroke-width:2.45}
+main{margin:auto;width:min(96%,850px);padding:74px 8px calc(90px + env(safe-area-inset-bottom))}#toast{bottom:calc(88px + env(safe-area-inset-bottom))}.demo button{display:none}
+input,select,textarea{font-size:16px}}
+@media(max-width:740px){
+ main{width:100%;max-width:610px;padding-left:16px;padding-right:16px}.demo{font-size:11px;gap:8px}.title{margin:18px 0 15px}.title h1{font-size:23px}.title .primary,.title .outline{font-size:13px;min-height:39px;padding:8px 13px;gap:5px}
+ .metrics{grid-template-columns:1fr 1fr;gap:10px}.metric{padding:11px 14px 12px;gap:6px;border-radius:13px}.metric div{font-size:12px;gap:7px}.metric div svg{width:24px;height:24px;padding:4px;border-radius:7px}.metric>svg{top:16px;right:12px}.metric strong{font-size:25px}
+ .pair,.rulesGrid{grid-template-columns:100%;gap:14px}.pair{margin-top:14px}.box{padding:16px;border-radius:14px}h2{font-size:16px}.between{gap:8px}
+ .chartTop{margin:6px 0}.chartTop b{font-size:22px}.plotBody svg{height:116px}.axis{height:120px;font-size:10px}.tick{font-size:10px}.ticks{margin:1px -7px}.segment button{font-size:11px;padding:5px 9px}.ticks:has(.minor){display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.tick.minor{display:none}
+ .botRows{margin-top:6px}.botRows>div{padding:8px 0}.actions{margin-top:12px}.botFoot{margin-top:5px}.event{gap:9px}.event time{font-size:11px}
+ .search{gap:7px}.search input{padding-left:30px;padding-right:4px}.search input::placeholder{font-size:12px}.search svg{left:8px}.search select{max-width:105px;padding:9px 7px;font-size:14px}
+ .tr,.tablehead{padding-inline:3px;gap:6px}.tr{font-size:13px}.tablehead{font-size:11px}.tag{font-size:11px;padding:4px 7px;gap:5px}.invite{grid-template-columns:60px minmax(0,1fr) 70px 16px}.invite .c2,.invite.tablehead span:nth-child(3){display:none}
+ .tablehead.people,.tablehead.ban{display:none}.tr.people,.tr.ban{display:flex;align-items:center;flex-wrap:wrap;text-align:left;column-gap:9px;padding:13px 0}.tr .c1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.people .c1,.ban .c1{flex:1}.tr.people .c6{order:0}.tr.people .c2,.tr.people .c3,.tr.people .c4,.tr.people .c5,.tr.ban .c2{order:2;font-size:11px;color:var(--muted)}
+ .tr.people .cell small{display:inline;font-size:11px}.tr.people .c0 small,.tr.people .c1 small,.tr.people .c6 small{display:none}
+ .tr.people .c2{min-width:max-content}.tr.people .c2 small{font-size:0}.tr.people .c2 small:before{content:'経過 ';font-size:11px}.tr.ban .c2{width:100%;color:#9a3634}.tr.ban .c3{color:var(--muted);font-size:12px}
+ .saveBar{align-items:stretch;flex-direction:column}.saveBar .muted{max-width:100%}.dlg{padding:18px}.dlg .actions .primary{white-space:normal}.dlg .actions{align-items:stretch}
+}
+@media(max-width:370px){main{padding-inline:12px}.box{padding:14px}.title h1{font-size:20px}.tick{font-size:9px}.tr.people{column-gap:6px}.search input::placeholder{font-size:11px}.tag{font-size:10px}.btn,.primary,.outline{font-size:13px}.statgrid span{padding-inline:8px}.event time{white-space:normal;max-width:64px}}
+@media(max-width:740px){
+ .tr.people{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px 0;align-items:center}
+ .tr.people .cell{font-size:11px;white-space:nowrap}
+ .tr.people .c0{grid-area:1/1/2/3}.tr.people .c1{grid-area:1/3/2/9;font-size:14px;padding-inline:6px}
+ .tr.people .c6{grid-area:1/9/2/12;justify-self:end}
+ .tr.people>svg{grid-area:1/12/2/13}.tr.people .c2{grid-area:2/1/3/4}.tr.people .c3{grid-area:2/4/3/7}
+ .tr.people .c4{grid-area:2/7/3/10}.tr.people .c5{grid-area:2/10/3/13}
+ .tablehead.ban+.tr{margin-top:0}.tick{min-width:0}
+}
+@media(min-width:741px) and (max-width:1220px){.ticks:has(.minor){display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.tick.minor{display:none}}
+@media(max-width:380px){.tr.people .cell,.tr.people .cell small{font-size:10px}.tr.people .c1{font-size:13px;padding-left:8px}.tr.people .c2 small{font-size:0}.tr.people .c2 small:before{font-size:10px}.people .code{font-size:14px}}
+
+</style>
+
+</head>
+<body>
+<div id="shell"></div>
+<main id="main"><p class="empty">管理画面を準備中です…</p></main>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>管理画面を開くにはJavaScriptを有効にしてください。</noscript>
+<script>
+(function(){
+"use strict";
+// Shared by the local demo, the browser panel and the SQLite API.
+const capacity = 26 * 26 * 100;
+const labels = {
+  reserved: '発行済み', sent: '連絡済み', joined: '参加済み',
+  left: '退会', blocked: '出禁', cancelled: '取消'
+};
+function key(v) {
+  return String(v ?? '').normalize('NFKC').toLowerCase()
+    .replace(/[\s\u200B-\u200F\u2060\uFEFF]/gu, '');
+}
+function clean(v, length = 80) {
+  if (typeof v !== 'string' || !key(v) || v.length > length ||
+      /[\p{Cc}\u2028-\u202E\u2066-\u2069]/u.test(v))
+    throw new Error('入力内容と文字数を確認してください。');
+  return v.trim();
+}
+function normalizeCode(v) {
+  if (v == null || v === '') return '';
+  if (typeof v !== 'string') throw new Error('登録名を確認してください。');
+  const s = v.trim().normalize('NFKC').toUpperCase();
+  if (!/^[A-Z]{2}[0-9]{2}$/.test(s)) throw new Error('英字2文字と数字2桁で入力してください。');
+  return s;
+}
+function codeAt(n) {
+  return String.fromCharCode(65 + Math.floor(n / 2600), 65 + Math.floor(n / 100) % 26)
+    + String(n % 100).padStart(2, '0');
+}
+function unused(start, taken) {
+  for (let i = 0; i < capacity; i++) {
+    const code = codeAt((start + i) % capacity);
+    if (!taken(code)) return code;
+  }
+  throw new Error('登録名をすべて使用しました。');
+}
+function reviewOf(entries) {
+  return entries.map(e => e.code + '-' + e.revision).sort().join('.');
+}
+function publicEntry(r) {
+  const {code, name, operator, state, created, updated, revision, note, updatedBy} = r;
+  return {code, name, operator, state, created, updated, revision, note, updatedBy};
+}
+function invitation(code) {
+  return 'オープンチャットに参加する際は、ニックネームを「' + code +
+    '」に設定してください。\n英字は半角の大文字、数字は半角でお願いします。';
+}
+function allowed(current, owner) {
+  const basic = {reserved:['sent','joined','cancelled'],sent:['joined','reserved','cancelled'],
+    joined:['left'],left:[],cancelled:[],blocked:[]};
+  const choices = basic[current] ?? [];
+  if (!owner) return choices;
+  if (current === 'blocked') return ['left'];
+  if (current === 'cancelled') return [];
+  return [...choices, 'blocked'];
+}
+function verifyChange(row, input, owner) {
+  if (!row || row.revision !== input.revision) throw new Error('他の担当者が更新しました。最新の記録を確認してください。');
+  if (!allowed(row.state, owner).includes(input.state)) throw new Error('この変更は許可されていません。');
+  return input.state === 'blocked' || row.state === 'blocked' ? clean(input.note, 160) : '';
+}
+function matchResult(entries) {
+  const top = entries.slice().sort((a,b) => Number(b.state === 'blocked') - Number(a.state === 'blocked') || b.updated - a.updated);
+  return {matches: top.slice(0,10).map(publicEntry), count: top.length, review: reviewOf(top)};
+}
+
+const formatter = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const minutes = s => Number(s.slice(0,2))*60 + Number(s.slice(3,5));
+const normalizeText = value => String(value ?? '').normalize('NFKC').toLowerCase().replace(/[\u200B-\u200D\uFEFF]/gu, '');
+function isQuietTime(timestamp, quietHours) {
+  if (!quietHours.enabled) return false;
+  const parts = Object.fromEntries(formatter.formatToParts(new Date(timestamp)).map(p => [p.type,p.value]));
+  const t = Number(parts.hour)*60 + Number(parts.minute), start = minutes(quietHours.start), end = minutes(quietHours.end);
+  return start < end ? t >= start && t < end : t >= start || t < end;
+}
+function evaluate(message, config) {
+  const reasons = [];
+  if (isQuietTime(message.createdAt, config.quietHours)) reasons.push({type:'quiet_hours', label:'発言禁止時間'});
+  const text = normalizeText(message.text);
+  const words = config.keywords.filter(w => config.keywordMatch === 'exact' ? text === normalizeText(w) : text.includes(normalizeText(w)));
+  if (words.length) reasons.push({type:'keyword',label:'禁止ワード',words});
+  return {violation: reasons.length > 0, reasons};
+}
+function roleName(role) {
+  return ({1:'ADMIN',2:'CO_ADMIN',10:'MEMBER'})[role] ?? (['ADMIN','CO_ADMIN','MEMBER'].includes(role) ? role : 'UNKNOWN');
+}
+function membershipName(state) {
+  return ({1:'JOIN_REQUESTED',2:'JOINED',3:'REJECTED',4:'LEFT',5:'KICK_OUT',6:'BANNED',7:'DELETED'})[state] ?? state;
+}
+
+// Consume only documented message payloads; never infer identities from display names.
+function parseSquareEvent(event, squareId) {
+  const p = event?.payload;
+  if (!p) return null;
+  const raw = p.receiveMessage?.squareMessage ?? p.sendMessage?.squareMessage ?? p.notificationMessage?.squareMessage ?? p.notificationThreadMessage?.squareMessage;
+  if (raw?.state !== undefined && !['SENT',1].includes(raw.state)) return null;
+  const m = raw?.message;
+  if (!m || typeof m.id !== 'string' || typeof m.from !== 'string' || typeof m.to !== 'string') return null;
+  const at = Number(m.createdTime);
+  if (!Number.isSafeInteger(at) || at <= 0 || !m.from.startsWith('p')) return null;
+  // A service notification is not a member's chat post.
+  if (['POSTNOTIFICATION',16].includes(m.contentType)) return null;
+  return {id:m.id,chatId:m.to,squareId,memberId:m.from,createdAt:at,text:typeof m.text==='string'?m.text:'',contentType:String(m.contentType ?? 'NONE'),threadId:raw.threadInfo?.chatThreadMid ?? null};
+}
+
+
+const dayMs=86400000;
+const dayAt=at=>new Date(at+9*3600000).toISOString().slice(0,10);
+function matchesLimit(r,cfg) {
+  return cfg.separate ? (r.quiet && r.quietCount>=cfg.quietLimit) || (r.keyword && r.wordCount>=cfg.wordLimit) : r.total>=cfg.threshold;
+}
+function preview(cfg,person,clock,text) {
+  const result=evaluate({createdAt:Date.parse('2026-01-01T'+clock+':00+09:00'),text},cfg);
+  const quiet=result.reasons.some(x=>x.type==='quiet_hours');
+  const keyword=result.reasons.some(x=>x.type==='keyword');
+  const r={quiet,keyword,quietCount:(person.quiet||0)+Number(quiet),
+    wordCount:(person.words||0)+Number(keyword),total:(person.strikes||0)+Number(result.violation)};
+  return {...r,violation:result.violation,blocked:result.violation&&matchesLimit(r,cfg),
+    note:[quiet?'時間外の発言':'',keyword?'禁止ワード':''].filter(Boolean).join('・')};
+}
+function entryDecision(cfg,previous){
+  return !!cfg.rejectReturn && previous>=1;
+}
+
+// This adapter only runs in the standalone sample. Editing it cannot contact LINE.
+const demo=true,remote=false;
+const rpc=(()=>{
+ const now=Date.now(),personA='管理者 A',personB='受付 B';
+ let person={name:personA,owner:true};
+ const staff=[{name:personA,owner:true,primary:true},{name:personB,owner:false},{name:'管理者 C',owner:true}];
+ let config={quietHours:{enabled:true,start:'22:00',end:'08:00'},threshold:3,windowDays:30,keywords:['無断勧誘','招待URL'],keywordMatch:'contains',separate:true,wordLimit:2,quietLimit:3,rejectReturn:true};
+ let running=true;
+ let rows=[],logs=[];
+ const daily={};
+ function log(code,action,note='',operator=person.name,at=Date.now()){
+   logs.unshift({at,code,action,note,operator});
+ }
+ const list=[
+ ['NH67','りょう','reserved'],['KT08','みどり','sent'],['YR06','ソラ','sent'],
+ ['MR23','ユウ','joined',12,38,2],['AK14','あかり','joined',4,18,0,1],
+ ['YS09','そよかぜ','joined',6,24,1],['HT45','かえで','joined',8,62],
+ ['SF83','すず','joined',0,4],['WA16','たくみ','joined',1,10],['CM96','もも','joined',2,39],
+ ['EU73','ユキ','joined',21,58],['KN64','ひなた','joined',23,51],
+ ['RA01','ほたる','joined',15,89],['ME42','マコ','joined',9,31],
+ ['DA04','なぎ','joined',19,43],['SY61','さざなみ','joined',5,20],
+ ['FR85','つばさ','joined',17,36],['MP18','まる','left',23,29,1],
+ ['BF25','サンプル山田','blocked',16,36,3],['UG10','サンプル佐藤','blocked',9,30,0,2],
+ ];
+ const seedTimes=[250,900,1250,3700,4600,5500,6890,7400,9100,11100,12400,14200,15500,17500,18400,19900,22500,25200,1890,72500];
+ for(const [i,[code,name,state,days,posts=0,q=0,w=0]] of list.entries()){
+   const recent=now-seedTimes[i]*1000, joinedAt=days===undefined?0:now-days*dayMs-1000*600;
+   const operator=i%2?personB:personA;
+   const created=joinedAt?joinedAt-3600000:recent-1000*30;
+   const note=state==='blocked'?(q?'時間外の発言が3回':'禁止ワードが2回'):'';
+   const last=state==='joined'?joinedAt:recent;
+   const incidents=Array.from({length:q+w},(_,n)=>({at:Math.max(joinedAt+1000,recent-2200000*n),quiet:n<q,keyword:n>=q}));
+   rows.push({code,name,operator,state,created,updated:last,joinedAt,joins:+!!joinedAt,posts,incidents,revision:1,note});
+   log(code,'登録名を発行','',operator,created);
+   if(state!=='reserved')log(code,'連絡済み','',operator,joinedAt?joinedAt-1200000:last);
+   if(joinedAt)log(code,'参加を確認','',operator,joinedAt);
+   if(state==='left')log(code,'退会を記録','',operator,last);
+   if(state==='blocked')log(code,'出禁登録',note,'管理Bot',last);
+   if(q&&state==='joined')log(code,'時間外の発言','投稿を削除・'+q+'回目','管理Bot',incidents[0].at);
+ }
+ // Allocate sample posts to their dates to keep member and chart totals consistent.
+ for(const r of rows){
+   if(!r.posts)continue;
+   const days=Math.max(1,Math.round((now-r.joinedAt)/dayMs)+1);
+   const weights=[4,9,6,8,5,7,4,9,4,7,5,8,3,5];
+   const pool=Array.from({length:days},(_,n)=>Array(weights[n%14]).fill(n)).flat();
+   for(let i=0;i<r.posts;i++){
+     const date=dayAt(now-dayMs*pool[Math.floor((i+.5)*pool.length/r.posts)]);
+     daily[date]=(daily[date]||0)+1;
+   }
+ }
+ function stats(row) {
+   const active=row.incidents.filter(x=>!config.windowDays||x.at>=Date.now()-config.windowDays*dayMs);
+   const {incidents,...base}=row;
+   return {...base,quiet:active.filter(x=>x.quiet).length,words:active.filter(x=>x.keyword).length,strikes:active.length};
+ }
+ function snapshot(){
+   return {person,staff:staff,rows:rows.map(stats),logs:logs.slice().sort((a,b)=>b.at-a.at),
+     daily,config,running,room:'サンプルルーム',connected:false,canStaff:person.primary||person.name===personA};
+ }
+ const reserve=new Map();
+ return async (action,d={})=>{
+   const row=rows.find(r=>r.code===d.code);
+   if(!person.owner&&!['snapshot','issue','change','switch'].includes(action))throw Error('管理者のみ操作できます。');
+   const check=()=>{if(!row||row.revision!==d.revision)throw Error('台帳を開き直してください。');};
+   const change=(state,note='',by=person.name)=>{
+     if(state==='joined'){row.joins++;row.joinedAt=Date.now();}
+     const action=row.state==='blocked'?'出禁解除':({left:'退会を記録',joined:'参加を確認',blocked:'出禁登録',sent:'連絡済み',cancelled:'発行取消',reserved:'発行済みに戻す'})[state];
+     Object.assign(row,{state,updated:Date.now(),note:state==='blocked'?note:'',revision:row.revision+1});
+     log(row.code,action,note,by);
+   };
+   if(action==='snapshot')return snapshot();
+   if(action==='issue'){
+     if(reserve.has(d.requestId))return {code:reserve.get(d.requestId)};
+     const name=clean(d.name),matched=rows.filter(r=>key(r.name)===key(name));
+     if(matched.length&&d.review!==reviewOf(matched))throw Error('同名の履歴を確認してください。');
+     const taken=c=>rows.some(r=>r.code===c);
+     const code=normalizeCode(d.code)||unused(Math.floor(Math.random()*capacity),taken);
+     if(taken(code))throw Error('この登録名は使用済みです。');
+     rows.unshift({name,code,state:'reserved',operator:person.name,created:Date.now(),updated:Date.now(),revision:1,posts:0,joins:0,incidents:[],joinedAt:0,note:''});
+     reserve.set(d.requestId,code);log(code,d.code?'既存名を登録':'登録名を発行',matched.length?'同名の別人と確認':'');
+     return {code};
+   }
+   if(action==='change'){
+     check();const note=verifyChange(row,d,person.owner);
+     change(d.state,note);
+   }else if(action==='rejoin'){
+     check();if(row.state!=='left')throw Error('退会者を選択してください。');
+     if(entryDecision(config,row.joins)){
+       row.joins++;row.joinedAt=Date.now();
+       change('blocked',row.joins+'回目の参加','管理Bot');
+     }else change('joined','再参加を確認');
+   }else if(action==='testPost'){
+     check();if(!running||row.state!=='joined')throw Error('稼働中のBotと参加中のメンバーが必要です。');
+     const result=preview(config,stats(row),d.clock,d.text);
+     row.posts++;row.revision++;row.updated=Date.now();const today=dayAt(Date.now());daily[today]=(daily[today]||0)+1;
+     if(result.violation)row.incidents.unshift({at:Date.now(),quiet:result.quiet,keyword:result.keyword});
+     log(row.code,result.violation?'投稿を削除':'投稿を許可',d.clock+' '+result.note,'管理Bot');
+     if(result.blocked)change('blocked',result.note+'・上限に到達','管理Bot');
+   }else if(action==='toggle'){
+      running=!running;log('',running?'Botを開始':'Botを停止');
+   }else if(action==='rules'){
+      config={...config,...d};log('','自動BAN設定を変更','時間外 '+(config.quietHours.enabled?config.quietLimit+'回':'無効')+' ／ 禁止ワード '+config.wordLimit+'回');
+   }else if(action==='switch'){
+      const found=staff.find(s=>s.name===d.name);if(!found)throw Error('担当者が見つかりません。');
+      person={...found};
+   }else if(action==='staff'){
+     const name=clean(d.name,32);
+     if(!snapshot().canStaff)throw Error('初期管理者のみの操作です。');
+     if(d.op==='add'){
+       if(staff.some(s=>key(s.name)===key(name)))throw Error('この担当者名は使用済みです。');
+       staff.push({name,owner:d.role==='admin'});log('','担当者を追加',name);
+     }else{
+       const i=staff.findIndex(a=>a.name===name);if(i<1)throw Error('初期管理者は削除できません。');
+       staff.splice(i,1);log('','担当者を削除',name);
+     }
+   }else throw Error('操作を確認してください。');
+   return {};
+ };
+})();
+
+
+
+
+const $=id=>document.getElementById(id);
+const h=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const n=x=>Number(x||0).toLocaleString('ja-JP');
+const dateText=(ms,clock=false)=>ms?new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',...(clock?{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}:{})}).format(ms):'—';
+const ago=ms=>{const t=(Date.now()-ms)/60000;return t<1?'たった今':t<60?Math.floor(t)+'分前':t<1440?Math.floor(t/60)+'時間前':dateText(ms);};
+const days=r=>r.joinedAt?Math.max(0,Math.floor(((r.state==='joined'?Date.now():r.updated)-r.joinedAt)/dayMs))+'日':'—';
+const svg={
+ home:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ invite:'M14 20v-1a6 6 0 0 0-12 0v1M8 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7M19 8v8m-4-4h8',
+ people:'M15 20v-1a6 6 0 0 0-12 0v1M9 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7M16 4a3.6 3.6 0 0 1 0 7m2 3a5 5 0 0 1 3 5v1',
+ ban:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M6 6l12 12',
+ rule:'M4 6h9m4 0h3M4 12h3m4 0h9M4 18h9m4 0h3M13 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M7 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+ staff:'M12 2 4 5v7c0 5 5 8 8 10 3-2 8-5 8-10V5l-8-3zm-3 10 2 2 4-5',
+ log:'M3 4v5h5M3 9a9 9 0 1 1 .5 7M12 7v5l3 2',
+ bot:'M8 3h8M12 3v4M4 11v6a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-6a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4ZM9 12v3m6-3v3M2 12v3m20-3v3',
+ talk:'M21 11.4a9 8.4 0 0 1-9 8.4H8L4 22v-6a9 8.4 0 1 1 17-4.6ZM8 10h8m-8 4h5',
+ warn:'M10 4a2.3 2.3 0 0 1 4 0l8 14c.8 1.4-.1 3-2 3H4c-1.9 0-2.8-1.6-2-3L10 4ZM12 9v4m0 4v.1',
+ plus:'M12 5v14M5 12h14',arr:'M9 6l6 6-6 6',right:'M4 12h16m-6-6 6 6-6 6',
+ more:'M4 12h1m6.5 0h1m6.5 0h1',close:'M5 5l14 14M5 19 19 5',ok:'M4 12l5 5 11-11',
+ clock:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 7v5l3 2',
+ find:'M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M15 15l6 6',copy:'M9 9h12v12H9zM5 15H3V3h12v2',
+ pause:'M8 5v14m8-14v14',play:'M6 4v16l14-8z',wand:'M3 18 15 6l3 3L6 21zM12 9l3 3M6 2v5M3 4.5h6M18 15v5M15 17.5h6M20 1v4M18 3h4',
+ chart:'M4 19V9m5 10V4m6 15v-6m5 6V7',refresh:'M20 9a8.5 8.5 0 1 0-.6 7M20 4v5h-5'
+};
+const ic=(what,sz=19)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${what==='more'?3.5:1.8}" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${svg[what]}"/></svg>`;
+const pages={home:'ダッシュボード',invite:'招待管理',people:'参加者管理',ban:'出禁管理',rule:'自動BAN設定',staff:'管理者管理',log:'操作履歴'};
+const short={home:'ホーム',invite:'招待',people:'参加者',ban:'出禁',more:'その他'};
+const brand=`<span class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#00785d"/><path d="M7 16a10 9 0 1 1 10 9l-5 3v-4a10 9 0 0 1-5-8" fill="white"/><path d="m13 16 3 3 5-6" stroke="#00785d" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>OC管理室</span>`;
+const btn=(a,t,cls='',attrs='')=>`<button type="button" class="${cls}" data-act="${a}" ${attrs}>${t}</button>`;
+const tag=s=>`<span class="tag ${s}">${labels[s]}</span>`;
+const codeTag=c=>`<b class="code">${h(c)}</b>`;
+const empty=s=>`<p class="empty">${s}</p>`;
+const field=(t,b)=>`<label class="field"><span>${t}</span>${b}</label>`;
+const option=(v,t,hot)=>`<option value="${h(v)}" ${hot?'selected':''}>${h(t)}</option>`;
+const check=(id,text,value)=>`<label class="switch"><span>${text}</span><input id="${id}" type="checkbox" ${value?'checked':''}></label>`;
+const input=(id,ph='',len=80)=>`<input id="${id}" placeholder="${h(ph)}" maxlength="${len}" autocomplete="off" spellcheck="false">`;
+let S,page='home',span=7,filter='',q='',offset=0,selected,previousPage='',busy=false,seq=0,timer,dirty=false;
+const find=c=>S.rows.find(r=>r.code===c);
+function notify(msg,bad=false){
+ const panel=$('modal').open?$('note'):$('toast');
+ panel.textContent=msg;panel.hidden=!msg;panel.classList.toggle('bad',bad);
+ if(panel.id==='toast'){clearTimeout(timer);timer=setTimeout(()=>panel.hidden=true,3900);}
+}
+function dialog(title,body){
+ $('modal').innerHTML=`<div class="dlg"><div class="between"><h2 id="modalTitle">${title}</h2>${btn('close',ic('close',22),'bare','aria-label="閉じる"')}</div><p id="note" role="status" hidden></p>${body}</div>`;
+ if(!$('modal').open)$('modal').showModal();
+ $('modal').scrollTop=0;
+}
+function closeDialog(){if($('modal').open)$('modal').close();}
+function canSee(p){return S.person.owner||['invite','people','ban'].includes(p);}
+function navButton(k,title=pages[k]){
+ return btn('go:'+k,ic(k,20)+'<span>'+title+'</span>',(page===k||k==='more'&&!short[page])?'nav active':'nav');
+}
+function account(){return btn('account',`<span class="face">${h(Array.from(S.person.name)[0])}</span><span class="account">${h(S.person.name)}<small>${S.person.owner?'管理者':'招待担当'}</small></span>${ic('arr',15)}`,'as');}
+function shell(){
+ const list=Object.keys(pages).filter(canSee);
+ $('shell').innerHTML=`<aside>${brand}<div class="room">${ic('talk',17)}<span>${h(S.room)}</span></div>
+ <nav>${list.map(k=>(k==='rule'?'<hr>':'')+navButton(k)).join('')}</nav>
+ <div class="sideEnd">${demo?btn('reset',ic('refresh',17)+'体験版をリセット','text'):''}${account()}</div></aside>
+ <div class="phone">${brand}${account()}</div>
+ <nav class="dock">${Object.keys(short).filter(k=>k==='more'||canSee(k)).map(k=>navButton(k,short[k])).join('')}</nav>`;
+}
+function go(next,initFilter='',push=true){
+ if(!Object.hasOwn(pages,next)||!canSee(next))next=S.person.owner?'home':'invite';
+ if(dirty&&next!==page&&!confirm('設定の変更を保存せずに移動しますか？'))return;
+ if(dirty&&next===page)return;
+ dirty=false;closeDialog();previousPage=page;page=next;filter=initFilter;q='';offset=0;
+ if(push&&location.hash!=='#'+page)history.pushState(null,'','#'+page);
+ render();window.scrollTo(0,0);
+}
+function render(){
+ shell();
+ document.title=pages[page]+'｜OC管理室'+(demo?' 体験版':'');
+ const notice=demo?`<div class="demo"> <span>体験版</span><p>架空データで動きます。LINE接続はなく、再読み込みで記録は消えます。</p>${btn('reset',ic('refresh',16)+'リセット','text')}</div>`:'';
+ const lead=page==='home'||page==='people'?btn('go:invite',ic('plus')+'新規招待','primary'):page==='rule'?btn('test',ic('play',16)+'投稿テスト','outline'):page==='staff'&&S.canStaff?btn('addStaff',ic('plus')+'担当者を追加','primary'):'';
+ const content=page==='home'?dashboard():page==='rule'?rules():page==='staff'?accounts():directory();
+ $('main').innerHTML=notice+`<div class="title between"><h1>${pages[page]}</h1>${lead}</div>${content}<footer>OC管理室　·　日本時間　·　${demo?'サンプルルーム':'v0.4.0'}</footer>`;
+ if($('results'))drawRows();
+ if(page==='home')chart();
+}
+function metrics(route,icon,title,value,tone,unit){
+ return btn(route,`<div>${ic(icon,18)}${title}</div><strong>${n(value)}<span>${unit}</span></strong>${ic('arr',15)}`,'metric '+tone);
+}
+function dashboard(){
+ const cfg=S.config,active=S.rows.filter(r=>r.state==='joined'),pending=S.rows.filter(r=>['sent','reserved'].includes(r.state)),blocked=S.rows.filter(r=>r.state==='blocked');
+ const today=S.daily[dayAt(Date.now())]||0;
+ return `<div class="metrics">${metrics('go:people:joined','people','参加中',active.length,'green','人')}
+ ${metrics('go:invite:waiting','invite','招待中',pending.length,'blue','人')}
+ ${metrics('today','talk','今日の発言',today,'violet','件')}
+ ${metrics('go:ban','ban','出禁',blocked.length,'red','人')}</div>
+ <div class="pair">
+ <section class="box trend" id="trend"><div class="between"><h2>発言数の推移</h2><div class="segment">${[7,14].map(k=>btn('span:'+k,k+'日間',span===k?'on':'')).join('')}</div></div><div id="chart"></div></section>
+ <section class="box botCard"><div class="between"><h2>${ic('bot',21)}管理Bot</h2><span class="tag ${S.running?'joined':'left'}">${S.running?(demo?'模擬稼働中':S.config.mode==='live'?'実行中':'確認中'):'停止中'}</span></div>
+ <div class="botRows"><div><span>発言禁止時間</span><b>${cfg.quietHours.enabled?cfg.quietHours.start+' 〜 '+cfg.quietHours.end:'なし'}</b></div>
+ <div><span>${cfg.separate?'時間外の発言':'違反の合計'}</span><b>${cfg.separate&&!cfg.quietHours.enabled?'無効':(cfg.separate?cfg.quietLimit:cfg.threshold)+'回で出禁'}</b></div>
+ <div><span>再参加</span><b>${cfg.rejectReturn?'2回目で出禁':'許可'}</b></div></div>
+ <div class="actions">${btn('test',ic('play',15)+'投稿テスト','primary')+ (demo?btn('toggle',S.running?ic('pause',15)+'停止':ic('play',15)+'再開','outline'):'<a class="outline" href="/control.html">接続と監視</a>')}</div>
+ <div class="botFoot">${btn('go:rule','自動BAN設定 '+ic('right',15),'text')}</div></section>
+ </div>
+ <div class="pair lower"><section class="box"><div class="between"><h2>最近の操作</h2>${btn('go:log','すべて見る '+ic('arr',15),'text')}</div>${S.logs.slice(0,5).map(r=>activity(r,true)).join('')||empty('操作はまだありません。')}</section>
+ <section class="box"><div class="between"><h2>招待中のメンバー</h2>${btn('go:invite','台帳へ '+ic('arr',15),'text')}</div>
+ ${pending.slice(0,4).map(r=>btn('open:'+r.code,codeTag(r.code)+'<span class="clip">'+h(r.name)+'</span>'+tag(r.state),'waiting')).join('')||empty('招待中のメンバーはいません。')}
+ ${btn('go:invite',ic('plus',16)+'登録名を発行','outline full')}</section></div>`;
+}
+function chart(){
+ const series=Array.from({length:span},(_,i)=>{const d=dayAt(Date.now()-(span-1-i)*dayMs);return {d:d.slice(5).replace('-','/'),v:S.daily[d]||0};});
+ const total=series.reduce((x,o)=>x+o.v,0),max=Math.max(4,Math.ceil(Math.max(...series.map(i=>i.v))/4)*4);
+ const at=i=>[i*600/(span-1),148-(series[i].v/max)*137];
+ const points=series.map((_,i)=>at(i).join(',')).join(' ');
+ $('chart').innerHTML=`<div class="chartTop"><b>${n(total)}<small> 件</small></b><span id="pointInfo">${series.at(-1).d}　${series.at(-1).v}件</span></div><div class="plot">
+ <div class="axis">${[4,3,2,1,0].map(x=>'<span>'+n(x*max/4)+'</span>').join('')}</div>
+ <div class="plotBody"><svg role="img" aria-label="${series.map(o=>o.d+' '+o.v+'件').join('、')}" viewBox="-7 0 614 156" preserveAspectRatio="none">
+ <defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#21ad85" stop-opacity=".27"/><stop offset="1" stop-color="#21ad85" stop-opacity=".015"/></linearGradient></defs>
+ ${[0,1,2,3,4].map(x=>`<line x1="0" x2="600" y1="${148-x*137/4}" y2="${148-x*137/4}" stroke="#e2ebe8" stroke-dasharray="4 4"/>`).join('')}
+ <polygon fill="url(#fade)" points="0,148 ${points} 600,148"/>
+ <polyline points="${points}" fill="none" stroke="#008362" stroke-width="2.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>
+ ${series.map((o,i)=>`<circle cx="${at(i)[0]}" cy="${at(i)[1]}" r="4.4" fill="white" stroke="#008362" stroke-width="2" vector-effect="non-scaling-stroke"/>`).join('')}</svg>
+ <div class="ticks">${series.map((o,i)=>btn('point:'+o.d+':'+o.v,o.d,'tick'+(span===14&&i%2===0?' minor':''),'aria-label="'+o.d+' '+o.v+'件"')).join('')}</div></div></div>`;
+}
+function activity(e,compact){
+ const type=/出禁|削除|退会/.test(e.action)?'ban':/発行|連絡|招待/.test(e.action)?'invite':/設定|Bot/.test(e.action)?'rule':'ok';
+ const cb=e.code&&find(e.code);
+ const inner=`<span class="eventIcon ${type}">${ic(type,16)}</span><div class="grow"><div>${cb?codeTag(e.code)+' ':''}${h(e.action)}</div><small>${h(e.operator)}${e.note?'　'+h(e.note):''}</small></div><time>${compact?ago(e.at):dateText(e.at,true)}</time>`;
+ return cb?btn('open:'+e.code,inner,'event'):'<div class="event">'+inner+'</div>';
+}
+function directory(){
+ const inv=page==='invite',log=page==='log',ban=page==='ban';
+ const statuses=log?['すべて','発行','連絡','参加','出禁','退会','設定','投稿','担当者']:null;
+ const filters=log?statuses.map((x,i)=>option(i?x:'',x,filter===x)).join(''):[['','すべて'],...(inv?[['waiting','招待中'],...Object.entries(labels)]:[['joined','参加済み'],['left','退会'],['blocked','出禁']])].map(([v,t])=>option(v,t,filter===v)).join('');
+ const form=`<section class="box compose"><div class="between"><h2>OC登録名を発行</h2>${btn('manual','既存名を登録','text','id="manual"')}</div>
+ <form id="issueForm" autocomplete="off">${field('参加者のLINE名',input('lineName','例　さくら'))}<div id="customCode" hidden>${field('以前に使ったOC登録名',input('given','例　AB12',4))}</div>
+ <div id="duplicates" hidden></div>
+ <button type="submit" class="primary full" id="issue" disabled>${ic('wand')}<span id="issueText">登録名を生成</span></button>
+ </form><div class="pool"><div class="between"><span>未使用の登録名</span><strong>${n(capacity-S.rows.length)} <small>/ 67,600</small></strong></div><progress value="${capacity-S.rows.length}" max="67600" aria-label="未使用の登録名"></progress>
+ <p class="muted">英字2文字と数字2桁を割り当てます。取り消した名前も再利用しません。</p></div></section>`;
+ return `<div class="${inv?'invGrid':''}">${inv?form:''}<section class="box register">
+ <div class="between"><h2>${({invite:'発行台帳',people:'参加履歴',ban:'出禁リスト',log:'操作一覧'})[page]}<small id="count"></small></h2>${btn('refresh',ic('refresh',16)+'更新','text')}</div>
+ ${ban?'<p class="muted">招待前の照合に使います。解除しても過去の記録は残ります。</p>':''}
+ <div class="search"><label>${ic('find',17)}<input id="search" type="search" autocomplete="off" aria-label="検索" placeholder="${log?'担当者・操作・登録名':'LINE名・OC登録名'}" value=""></label>${ban?'':'<select aria-label="絞り込み" id="filter">'+filters+'</select>'}</div>
+ <div id="results"></div></section></div>`;
+}
+function drawRows(){
+ const log=page==='log',inv=page==='invite',ban=page==='ban',people=page==='people';
+ const list=log?S.logs.filter(e=>key([e.code,find(e.code)?.name,e.operator,e.action,e.note].join(' ')).includes(key(q))&&(!filter||e.action.includes(filter))):S.rows.filter(r=>{
+  if(ban&&r.state!=='blocked')return false;
+  if(people&&!(r.joins||['joined','left','blocked'].includes(r.state)))return false;
+  if(filter==='waiting'&&!['sent','reserved'].includes(r.state))return false;
+  if(filter&&filter!=='waiting'&&filter!==r.state)return false;
+  return key(r.code).includes(key(q))||key(r.name).includes(key(q));
+ }).sort((a,b)=>inv?b.created-a.created:b.updated-a.updated);
+ const fields=inv?['OC登録名','LINE名','担当','状態']:ban?['OC登録名','LINE名','出禁理由','登録日']:['OC登録名','LINE名','経過日数','発言','参加','時間外','状態'];
+ $('count').textContent=n(list.length)+'件';
+ if(offset>=list.length)offset=0;
+ const checkCode=inv&&/^[a-z]{2}\d{2}$/.test(key(q))?'<p class="muted">'+key(q).toUpperCase()+' は'+(find(key(q).toUpperCase())?'使用済み':'未使用')+'です。</p>':'';
+ const table=log?'':`<div class="tablehead ${page}">${fields.map(f=>'<span>'+f+'</span>').join('')}</div>`;
+ const items=list.slice(offset,offset+12).map(r=>{
+   if(log)return activity(r,false);
+   const cols=inv?[codeTag(r.code),h(r.name),h(r.operator),tag(r.state)]:ban?[codeTag(r.code),h(r.name),h(r.note),dateText(r.updated)]:[codeTag(r.code),h(r.name),days(r),n(r.posts)+'件',r.joins+'回',r.quiet+'回',tag(r.state)];
+   return btn('open:'+r.code,cols.map((v,i)=>`<span class="cell c${i}"><small>${fields[i]} </small>${v}</span>`).join('')+ic('arr',16),'tr '+page);
+ }).join('');
+ $('results').innerHTML=checkCode+table+(items||empty('該当する記録はありません。'))+(list.length>12?`<div class="pager">${btn('page:-12','前へ','outline',offset?'':'disabled')}<small>${offset+1}〜${Math.min(offset+12,list.length)} / ${list.length}</small>${btn('page:12','次へ','outline',offset+12>=list.length?'disabled':'')}</div>`:'');
+}
+let reviewStamp='',requestId='';
+function matchName(){
+ const name=key($('lineName').value),matches=S.rows.filter(r=>key(r.name)===name).sort((a,b)=>+(b.state==='blocked')- +(a.state==='blocked'));
+ const blocked=matches.some(r=>r.state==='blocked');
+ const box=$('duplicates');reviewStamp=reviewOf(matches);
+ box.hidden=!matches.length;box.className=blocked?'caution red':'caution';
+ box.innerHTML=matches.length?`<strong>${blocked?'同じLINE名に出禁の記録があります':'同名の登録が'+matches.length+'件あります'}</strong>
+ ${matches.slice(0,8).map(r=>btn('open:'+r.code,codeTag(r.code)+tag(r.state)+'<span>'+h(r.note||r.operator)+'</span>','match')).join('')}
+ <label><input type="checkbox" id="different"> 同名の別人だと確認しました</label>`:'';
+ enableIssue();
+}
+function enableIssue(){
+ $('issue').disabled=!key($('lineName').value)||(!$('customCode').hidden&&!key($('given').value))|| (!!reviewStamp&&!$('different')?.checked);
+}
+async function issue(){
+ if($('issue').disabled)return;
+ const input={name:clean($('lineName').value),code:$('customCode').hidden?'':normalizeCode($('given').value),review:$('different')?.checked?reviewStamp:'',requestId:requestId||=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('')};
+ const result=await rpc('issue',input);
+ if(result.matches){S=await rpc('snapshot');matchName();notify('同名の記録が更新されています。もう一度ご確認ください。',true);return;}
+ requestId=reviewStamp='';q=filter='';offset=0;
+ $('lineName').value='';$('given').value='';$('customCode').hidden=true;await pull();detail(result.code,true);
+}
+function detail(code,fresh=false){
+ const r=find(code);if(!r)return;selected=r;
+ const waiting=['reserved','sent'].includes(r.state),joined=r.state==='joined',blocked=r.state==='blocked',owner=S.person.owner;
+ const facts=[['経過日数',days(r)],['発言回数',n(r.posts)+'件'],['参加回数',r.joins+'回'],['時間外',r.quiet+'回'],['禁止ワード',r.words+'回'],['違反合計',r.strikes+'回']];
+ const history=S.logs.filter(e=>e.code===code).slice(0,25);
+ dialog(fresh?'登録名を確保しました':'参加者の詳細',`<div class="ticket"><div class="between"><span>OC登録名</span>${tag(r.state)}</div><div class="between"><strong>${r.code}</strong>${waiting?btn('copy:code',ic('copy',15)+'登録名のみ','outline'):''}</div></div>
+ <div class="facts"><div><span>LINE名</span><b id="realname">${h(r.name)}</b></div><div><span>招待担当</span><b>${h(r.operator)}</b></div><div><span>発行日時</span><b>${dateText(r.created,true)}</b></div>
+ ${r.joinedAt?'<div><span>直近の参加</span><b>'+dateText(r.joinedAt,true)+'</b></div>':''}</div>
+ ${blocked?'<p class="caution red">出禁理由　'+h(r.note)+'</p>':''}
+ ${waiting?`<h3>LINEで送る案内文</h3><p class="message" id="message">${h(invitation(code))}</p>
+ ${btn('copy:msg',ic('copy')+'案内文をコピー','primary full','id="copyMessage"')}
+ <p class="muted">送信は担当者がLINEで行います。</p>
+ ${r.state==='reserved'?btn('change:sent','連絡済みにする','outline full'):btn('change:joined','参加を確認した','outline full')}
+ ${r.state==='reserved'?btn('change:joined','すでに参加済み','text full'):btn('change:reserved','発行済みに戻す','text full')}`:''}
+ ${r.joins?`<div class="statgrid">${facts.map(([t,v])=>'<span>'+t+'<b>'+v+'</b></span>').join('')}</div>${!demo?'<p class="muted">発言は紐づけたIDで受信した記録です。違反は現在のモード・集計期間で表示します。</p>':''}`:''}
+ ${!demo&&joined&&owner?`<div class="subBox">${r.member?'<p class="muted">紐づけ済み　'+h(r.member)+'</p>'+btn('bind:clear','紐づけ解除','text'):btn('bind:add','OCのメンバーIDを紐づける','text')}</div>`:''}
+ <div class="vertical">
+ ${joined&&owner?btn('test:'+code,ic('play',15)+'この人の投稿をテスト','outline full'):''}
+ ${joined?btn('ask:left','退会を記録','outline full'):''}
+ ${r.state==='left'&&owner?btn('ask:rejoin','再参加を確認','outline full'):''}
+ ${owner&&r.state!=='cancelled'?btn(blocked?'ask:release':'ask:blocked',blocked?'出禁を解除':'出禁に登録',blocked?'outline full':'outline danger full'):''}
+ ${waiting?btn('ask:cancelled','発行を取り消す','text full'):''}
+ </div>
+ <details><summary>操作履歴</summary>${history.map(x=>'<div class="mini">'+h(x.action)+'　'+h(x.note)+'<small>'+dateText(x.at,true)+'　'+h(x.operator)+'</small></div>').join('')||empty('最近の記録はありません。')}</details>
+ ${btn('close','閉じる','text full')}`);
+}
+function ask(type){
+ const r=selected;
+ const names={release:'出禁を解除',blocked:'出禁に登録',left:'退会を記録',cancelled:'発行を取り消す',rejoin:'再参加を確認'};
+ const reban=type==='rejoin'&&entryDecision(S.config,r.joins);
+ const notice=type==='cancelled'?'取り消した登録名は再利用できません。':type==='release'?'解除後は退会扱いになります。':reban?'今回で'+(r.joins+1)+'回目の参加となるため、出禁に登録します。':'台帳に反映します。';
+ dialog(names[type],`<div class="subBox">${codeTag(r.code)}　${h(r.name)}</div>
+ <p>${notice}</p><p class="muted">この操作でLINE上の参加状態は変わりません。</p>
+ ${['blocked','release'].includes(type)?field('理由（必須）',input('reason','管理者が確認できる理由を入力',160)):''}
+ <div class="actions">${btn('open:'+r.code,'戻る','outline')}${btn('confirm:'+type,reban?'出禁に登録':names[type],type==='blocked'||reban?'primary alertBtn':'primary')}</div>`);
+}
+function rules(){
+ const c=S.config;
+ const num=(id,v,min=1,max=100)=>`<input type="number" min="${min}" max="${max}" id="${id}" required value="${v}">`;
+ return `<form id="rulesForm"><div class="rulesGrid">
+ <section class="box"><h2>${ic('clock')}時間外の発言</h2>${check('quietEnabled','発言禁止時間を有効にする',c.quietHours.enabled)}
+ <div class="split">${field('開始（日本時間）','<input type="time" id="from" required value="'+c.quietHours.start+'">')+field('終了（日本時間）','<input type="time" id="until" required value="'+c.quietHours.end+'">')}</div>
+ ${field('出禁にする回数',num('quietLimit',c.quietLimit??c.threshold))}<p class="muted">1回なら即時、3回なら3回目で出禁です。開始時刻を含み、終了時刻は含みません。</p></section>
+ <section class="box"><h2>${ic('warn')}禁止ワード</h2>
+ ${field('1行に1つ入力','<textarea rows="3" id="words" maxlength="40000" placeholder="未設定">'+h(c.keywords.join('\n'))+'</textarea>')}
+ <div class="split">${field('判定方法','<select id="wordMatch">'+option('contains','部分一致',c.keywordMatch==='contains')+option('exact','完全一致',c.keywordMatch==='exact')+'</select>')+field('出禁にする回数',num('wordLimit',c.wordLimit??c.threshold))}</div>
+ <p class="muted">空欄で無効になります。英字の大文字・小文字や全角・半角の違いを吸収します。</p></section>
+ <section class="box"><h2>${ic('refresh')}再参加の判定</h2>${check('rejectReturn','2回目の参加で出禁にする',c.rejectReturn)}
+ <p class="muted">担当者が退会済みの同一人物の再参加を確認したときに適用します。名前が同じだけでは判定しません。</p></section>
+ <section class="box"><h2>${ic('rule')}集計方法</h2>
+ ${field('違反を数える期間（日）',num('windowDays',c.windowDays,0,365))}
+ <p class="muted">0日で無期限。時間外と禁止ワードは別々に集計します。両方に該当した場合でも違反の合計は1件です。</p></section></div>
+ ${c.separate?'':'<div class="caution">現在は旧版の設定で合計'+c.threshold+'回が上限です。保存すると時間外と禁止ワードを個別にカウントします。</div>'}
+ <div class="saveBar"><span class="muted">${demo?'この画面内の模擬判定に反映します。':'保存すると監視が停止します。接続と監視から再開してください。'}</span><button type="submit" class="primary">${ic('ok',17)}設定を保存</button></div></form>`;
+}
+function accounts(){
+ return `<section class="box"><div class="between"><h2>アクセス権限 <small>${S.staff.length}人</small></h2>${demo?btn('account','担当者を切り替え','text'):''}</div>
+ <p class="muted">管理者は出禁管理・設定変更、招待担当は台帳閲覧・発行・通常の状態変更ができます。担当者の追加や削除は初期管理者のみ行えます。</p>
+ ${S.staff.map((a,i)=>`<div class="event"><span class="face">${h(Array.from(a.name)[0])}</span><div class="grow"><b>${h(a.name)}</b><small>${a.primary?'初期管理者':a.owner?'管理者':'招待担当'}</small></div>${a.name===S.person.name?'<span class="tag joined">自分</span>':a.primary||!S.canStaff?'':btn('remove:'+i,'削除','text danger')}</div>`).join('')}
+ </section>`;
+}
+function readRules(){
+ const v=id=>$(id).value;
+ const c={quietHours:{enabled:$('quietEnabled').checked,start:v('from'),end:v('until')},quietLimit:+v('quietLimit'),wordLimit:+v('wordLimit'),keywordMatch:v('wordMatch'),keywords:[...new Set(v('words').split(/\r?\n/).map(s=>s.trim()).filter(Boolean))],rejectReturn:$('rejectReturn').checked,windowDays:+v('windowDays'),separate:true,rev:S.config.rev};
+ if(c.quietHours.enabled&&v('from')===v('until'))throw Error('開始と終了に別の時刻を指定してください。');
+ if(c.keywords.length>500||c.keywords.some(x=>x.length>200))throw Error('禁止ワードは各200文字、合計500件までです。');
+ return c;
+}
+function testForm(code){
+ if(dirty)throw Error('変更した設定を保存してからテストしてください。');
+ const members=S.rows.filter(r=>r.state==='joined');
+ dialog('投稿テスト',`<p class="muted">${demo?'判定後に「体験版に反映」を押すと、参加者の記録が変わります。':'保存済みのルールで判定します。LINEや本番の回数には影響しません。'}</p>
+ ${field('参加者','<select id="tester">'+members.map(r=>option(r.code,r.code+'　'+r.name,r.code===code)).join('')+option('','テスト用の参加者（違反0回）',!members.length)+'</select>')}
+ ${field('投稿時刻（日本時間）','<input id="testTime" type="time" value="23:00">')}
+ ${field('投稿内容','<textarea id="testText" rows="2" maxlength="2000">こんばんは</textarea>')}
+ <div id="verdict" aria-live="polite"></div>
+ ${demo?btn('applyTest','体験版に反映','primary full','id="applyTest"'):''}
+ ${btn('close','閉じる','text full')}`);
+ verdict();
+}
+function verdict(){
+ const r=find($('tester').value),clock=$('testTime').value;
+ if(!clock){$('verdict').textContent='時刻を入力してください。';if($('applyTest'))$('applyTest').disabled=true;return;}
+ const v=preview(S.config,r||{},clock,$('testText').value);
+ $('verdict').innerHTML=`<div class="caution ${v.blocked?'red':!v.violation?'safe':''}"><strong>${v.blocked?'投稿削除・出禁':v.violation?'投稿を削除':'投稿を許可'}</strong><p>${v.note||'ルールに該当しません。'}</p>時間外 ${v.quietCount}回　禁止ワード ${v.wordCount}回　合計 ${v.total}件</div>${demo&&!S.running?'<p class="muted">模擬Botは停止中です。ホームで再開できます。</p>':''}`;
+ if($('applyTest'))$('applyTest').disabled=!r||!S.running;
+ return v;
+}
+async function copy(text){
+ try{await navigator.clipboard.writeText(text);notify('コピーしました。');}
+ catch{
+  const a=document.createElement('textarea');a.value=text;a.readOnly=true;
+  $('note').after(a);a.focus();a.select();a.setSelectionRange(0,text.length);
+  try{if(document.execCommand('copy')){a.remove();notify('コピーしました。');return;}}catch{}
+  notify('選択した文章を長押ししてコピーしてください。');
+ }
+}
+async function pull(){
+ const id=++seq,s=await rpc('snapshot');if(id!==seq)return;
+ S=s;if(!canSee(page))page='invite';
+ const before=$('lineName')?.value,manual=$('customCode')&&!$('customCode').hidden,given=$('given')?.value;
+ render();
+ if($('search'))$('search').value=q;
+ if(before&&$('lineName')){$('lineName').value=before;if(manual){$('customCode').hidden=false;$('given').value=given;$('manual').textContent='自動生成に戻る';$('issueText').textContent='既存名を登録';}matchName();}
+}
+async function mutate(action,data={},msg='保存しました。'){
+ const result=await rpc(action,data);closeDialog();dirty=false;
+ if(action==='issue')q=filter='';
+ await pull();if(msg)notify(msg);return result;
+}
+async function handle(a){
+ const [k,v,x]=a.split(':');
+ switch(k){
+ case 'close':return closeDialog();
+ case 'go':if(v==='more')return dialog('管理メニュー','<div class="menu">'+Object.keys(pages).filter(canSee).map(p=>navButton(p)).join('')+btn('account',ic('staff')+'ログイン情報','nav')+(demo?btn('reset',ic('refresh')+'体験版をリセット','nav'):'')+'</div>');return go(v,x||'');
+ case 'refresh':await pull();return notify('最新の記録を読み込みました。');
+ case 'reset':return dialog('体験版をリセット','<p>今回の変更を消して、架空の初期データに戻します。</p><div class="actions">'+btn('close','キャンセル','outline')+btn('resetNow','リセット','primary')+'</div>');
+ case 'resetNow':location.replace(location.pathname+location.search+'#home');return location.reload();
+ case 'account':return dialog('ログイン情報',`<div class="subBox">${h(S.person.name)}　／　${S.person.owner?'管理者':'招待担当'}</div>
+ ${demo?'<p class="muted">権限による表示の違いを体験できます。</p>'+S.staff.map((r,i)=>btn('switch:'+i,h(r.name)+'　'+(r.owner?'管理者':'招待担当'),'outline full',r.name===S.person.name?'disabled':'')).join(''):remote?btn('logout','ログアウト','outline full'):'<p class="muted">このPC専用の管理画面です。</p>'}`);
+ case 'logout':await rpc('logout');location.replace('/login.html');return;
+ case 'switch':await mutate('switch',{name:S.staff[+v].name},'');go(S.person.owner?'home':'invite');return;
+ case 'span':span=+v;document.querySelectorAll('.segment button').forEach(b=>b.classList.toggle('on',b.dataset.act===a));return chart();
+ case 'today':return dialog('今日の発言',`<div class="ticket"><strong>${n(S.daily[dayAt(Date.now())])} 件</strong><p>${dayAt(Date.now())}・日本時間</p></div><p class="muted">${demo?'サンプルの発言と、この体験版に反映したテスト投稿の合計です。':'対象トークで受信した投稿の合計です。停止中の投稿は含みません。'}</p>${btn('go:people:joined','参加者別の集計を見る','outline full')}`);
+ case 'point':$('pointInfo').textContent=v+'　'+x+'件';return;
+ case 'toggle':return mutate('toggle',{},S.running?'模擬Botを停止しました。':'模擬Botを再開しました。');
+ case 'test':return testForm(v);
+ case 'applyTest':{
+  const r=find($('tester').value);const result=verdict();
+  if(!r||!result)return;
+  await mutate('testPost',{code:r.code,revision:r.revision,text:$('testText').value,clock:$('testTime').value},'');detail(r.code);notify(result.blocked?'模擬判定で出禁に登録しました。':'模擬投稿を記録しました。');return;
+ }
+ case 'page':offset=Math.max(0,offset+Number(v));drawRows();$('results').scrollIntoView({block:'start'});return;
+ case 'manual':{
+  const open=$('customCode').hidden;$('customCode').hidden=!open;$('given').value='';requestId='';
+  $('manual').textContent=open?'自動生成に戻る':'既存名を登録';$('issueText').textContent=open?'既存名を登録':'登録名を生成';enableIssue();return;
+ }
+ case 'open':return detail(v);
+ case 'copy':return copy(v==='code'?selected.code:invitation(selected.code));
+ case 'ask':return ask(v);
+ case 'confirm':case 'change':{
+  const r=selected;const reason=$('reason')?clean($('reason').value,160):'';
+  const state=v==='release'?'left':v;
+  await mutate(v==='rejoin'?'rejoin':'change',{code:r.code,revision:r.revision,state,note:reason},'');
+  detail(r.code);notify('更新しました。');return;
+ }
+ case 'addStaff':return dialog('担当者を追加',field('担当者名',input('staffName','例　受付D',32))+field('権限','<select id="staffRole"><option value="invite">招待担当</option><option value="admin">管理者</option></select>')+'<p class="muted">管理者はBotの接続や設定も変更できます。</p>'+btn('saveStaff','追加する','primary full'));
+ case 'saveStaff':{
+  const result=await mutate('staff',{name:clean($('staffName').value,32),role:$('staffRole').value,op:'add'},'担当者を追加しました。');
+  if(result.password)dialog('初回パスワード','<p>この画面で一度だけ表示します。担当者本人に安全な方法で伝えてください。</p><p class="message">'+h(result.password)+'</p>'+btn('close','閉じる','outline full'));return;
+ }
+ case 'remove':return dialog('担当者の削除','<p>'+h(S.staff[+v].name)+' のログインを無効にします。過去の操作履歴は残ります。</p>'+btn('delete:'+v,'この担当者を削除','primary alertBtn full'));
+ case 'delete':return mutate('staff',{op:'remove',name:S.staff[+v].name},'削除しました。');
+ case 'bind':return dialog('メンバーIDの管理','<p>登録名と本人を照合したうえで、対象ルームの処理履歴にあるメンバーIDを登録します。</p>'+(v==='add'?field('メンバーID',input('memberId','pから始まるID',150)):'<p>現在の紐づけを解除します。</p>')+btn('bindSave:'+v,'確認して保存','primary full'));
+ case 'bindSave':return mutate('bind',{code:selected.code,revision:selected.revision,member:v==='add'?clean($('memberId').value,150):''});
+ }
+}
+async function run(fn){
+ if(busy)return;
+ busy=true;
+ try{await fn();}catch(e){notify(e.message||'操作に失敗しました。',true);}
+ finally{busy=false;}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-act]');
+ if(b&&!b.disabled)void run(()=>handle(b.dataset.act));
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(e.target.id==='issueForm')void run(issue);
+ if(e.target.id==='rulesForm')void run(()=>mutate('rules',readRules(),demo?'判定ルールを保存しました。':'設定を保存し監視を停止しました。'));
+});
+document.addEventListener('input',e=>{
+ const id=e.target.id;
+ if(id==='search'){q=e.target.value;offset=0;drawRows();}
+ if(id==='lineName'){requestId='';matchName();}
+ if(['different','given'].includes(id)){requestId='';enableIssue();}
+ if(['testTime','tester','testText'].includes(id))verdict();
+ if(e.target.closest('#rulesForm'))dirty=true;
+});
+document.addEventListener('change',e=>{if(e.target.id==='filter'){filter=e.target.value;offset=0;drawRows();}});
+document.addEventListener('mouseover',e=>{
+ const t=e.target.closest('.tick');if(t)handle(t.dataset.act);
+});
+window.addEventListener('popstate',()=>{if(S)go(location.hash.slice(1), '',false);});
+async function startDesk(){
+ try{
+  S=await rpc('snapshot');go(location.hash.slice(1)||'home','',false);
+  if(!demo){
+   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
+   setInterval(async()=>{
+    if(document.hidden||busy||dirty||$('modal').open||page==='rule'||$('lineName')?.value||$('given')?.value||$('search')?.value)return;
+    const id=++seq,old=page;
+    try{
+     const next=await rpc('snapshot');
+     if(!busy&&id===seq&&old===page&&!dirty&&!$('modal').open&&!document.activeElement.closest('input,select,textarea')&&
+         !$('lineName')?.value&&!$('given')?.value&&!$('search')?.value&&JSON.stringify(next)!==JSON.stringify(S)){S=next;render();}
+    }catch(e){notify(e.message,true);}
+   },12000);
+  }
+ }catch(e){$('main').innerHTML='<p class="caution red">'+h(e.message)+'</p>'+btn('reload','再読み込み','outline');document.querySelector('[data-act=reload]').onclick=()=>location.reload();}
+}
+startDesk();
+
+})();
+</script></body>
+</html>
